@@ -1,0 +1,96 @@
+{
+  "brand": {
+    "name": "HerRise AI",
+    "tagline": "Empowering Women Through Financial Independence"
+  },
+  "nav": {
+    "home": "Home",
+    "howItWorks": "How It Works",
+    "features": "Features",
+    "impact": "Impact",
+    "faqs": "FAQs",
+    "login": "Login",
+    "getStarted": "Get Started",
+    "exploreDemo": "Explore Demo",
+    "dashboard": "Dashboard",
+    "transactions": "Income & Expenses",
+    "passport": "Financial Passport",
+    "loanSimulator": "Loan & EMI Simulator",
+    "stressSimulator": "Stress Simulator",
+    "growthPlanner": "Growth Planner",
+    "businessTwin": "Business Digital Twin",
+    "loanDecoder": "Loan Doc Decoder",
+    "fraudShield": "Fraud & Scam Shield",
+    "aiCoach": "HerRise Guide",
+    "schemes": "Scheme Navigator",
+    "mentors": "Demo Mentors",
+    "consultations": "Consultations",
+    "mentorPortal": "Mentor Dashboard",
+    "admin": "Admin Console",
+    "userGuide": "Beginner's Guide",
+    "settings": "Profile & Settings",
+    "privacy": "Privacy & Disclaimers",
+    "logout": "Log Out"
+  },
+  "landing": {
+    "heroTitle": "Your Business. Your Money. Your Future.",
+    "heroSubtitle": "A financial education and planning workspace helping women micro-entrepreneurs in India record daily cash flow, understand borrowing costs, simulate business growth, and plan with confidence.",
+    "badge": "Educational & Planning Prototype — Not a Bank or Lender"
+  },
+  "dashboard": {
+    "title": "Business Financial Overview",
+    "monthlyRevenue": "Latest Month Revenue",
+    "monthlyExpenses": "Latest Month Expenses",
+    "estimatedSurplus": "Estimated Business Surplus",
+    "savingsProgress": "Savings Goal Progress",
+    "incomeVsExpense": "6-Month Income vs Expense",
+    "expenseBreakdown": "Expense Category Breakdown",
+    "recentTransactions": "Recent Transactions",
+    "passportPreview": "Financial Passport Preview",
+    "upcomingConsultation": "Upcoming Demo Consultation",
+    "aiInsights": "AI Educational Insights",
+    "quickActions": "Quick Actions"
+  },
+  "forms": {
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "date": "Date",
+    "type": "Type",
+    "income": "Income",
+    "expense": "Expense",
+    "amount": "Amount (₹)",
+    "category": "Category",
+    "notes": "Notes",
+    "email": "Email Address",
+    "password": "Password",
+    "fullName": "Full Name",
+    "businessName": "Business Name",
+    "city": "City / Town",
+    "state": "State"
+  },
+  "emi": {
+    "title": "Loan & EMI Simulator",
+    "principal": "Loan Principal (₹)",
+    "annualRate": "Annual Nominal Interest Rate (%)",
+    "tenure": "Tenure (Months)",
+    "processingFee": "One-Time Processing Fee (₹, Optional)",
+    "monthlyEmi": "Estimated Monthly EMI",
+    "totalInterest": "Total Interest",
+    "totalRepayments": "Total Scheduled Repayments",
+    "totalWithFee": "Total Including Entered Fee",
+    "interestModel": "Fixed annual nominal rate with monthly reducing balance",
+    "disclaimer": "Illustration only. Actual borrowing terms, fees, eligibility, lender disclosures, and approval may differ."
+  },
+  "disclaimers": {
+    "general": "HerRise AI is a financial education and planning prototype — not a bank, lender, credit bureau, or regulated investment adviser.",
+    "passport": "This is a self-reported business planning report, not an official credit score, bank statement, verification certificate, or loan approval.",
+    "nonPersistent": "Non-Persistent Demo Preview — MongoDB is offline. Changes stay in memory until server restart."
+  },
+  "notifications": {
+    "saved": "Saved successfully.",
+    "deleted": "Record removed.",
+    "error": "Something went wrong. Please check your inputs.",
+    "languageChanged": "Language updated to English."
+  }
+}
