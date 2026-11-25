@@ -1,6 +1,59 @@
-import { PDFParse } from 'pdf-parse';
 import { env } from '../config/env.js';
 import { calculateEMI, roundDisplay } from '../utils/financialMath.js';
+
+function ensurePdfDomPolyfills() {
+  if (typeof globalThis.DOMMatrix === 'undefined') {
+    globalThis.DOMMatrix = class DOMMatrix {
+      constructor(init) {
+        const vals = Array.isArray(init) && init.length >= 6 ? init : [1, 0, 0, 1, 0, 0];
+        [this.a, this.b, this.c, this.d, this.e, this.f] = vals;
+        this.m11 = this.a;
+        this.m12 = this.b;
+        this.m21 = this.c;
+        this.m22 = this.d;
+        this.m41 = this.e;
+        this.m42 = this.f;
+        this.is2D = true;
+      }
+      multiplySelf() {
+        return this;
+      }
+      multiply() {
+        return new globalThis.DOMMatrix();
+      }
+      translateSelf(tx = 0, ty = 0) {
+        this.e += tx;
+        this.f += ty;
+        this.m41 = this.e;
+        this.m42 = this.f;
+        return this;
+      }
+      scaleSelf(sx = 1, sy = sx) {
+        this.a *= sx;
+        this.d *= sy;
+        return this;
+      }
+      inverse() {
+        return new globalThis.DOMMatrix();
+      }
+      transformPoint(p = { x: 0, y: 0 }) {
+        return { x: p.x * this.a + p.y * this.c + this.e, y: p.x * this.b + p.y * this.d + this.f };
+      }
+    };
+  }
+  if (typeof globalThis.ImageData === 'undefined') {
+    globalThis.ImageData = class ImageData {
+      constructor(width = 1, height = 1) {
+        this.width = width;
+        this.height = height;
+        this.data = new Uint8ClampedArray(width * height * 4);
+      }
+    };
+  }
+  if (typeof globalThis.Path2D === 'undefined') {
+    globalThis.Path2D = class Path2D {};
+  }
+}
 
 export const DECODER_DISCLAIMER =
   'AI-generated educational explanation. Verify all details against the original lender document.';
@@ -120,6 +173,8 @@ export async function extractTextFromUploadedFile(file) {
     };
   }
 
+  ensurePdfDomPolyfills();
+  const { PDFParse } = await import('pdf-parse');
   const parser = new PDFParse({ data: file.buffer });
   try {
     const result = await parser.getText();
