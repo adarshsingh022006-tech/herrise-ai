@@ -1,98 +1,96 @@
 # HerRise AI
 
-**Empowering Women Through Financial Independence**
-
-HerRise AI is a full-stack MERN financial education and business planning prototype built for women micro-entrepreneurs in India (tailoring, tiffin services, beauty services, homemade products, local retail, and small local services).
-
-> **Important Educational Disclaimer:** HerRise AI is a financial education and planning prototype—**not** a bank, lender, NBFC, credit bureau, payment processor, or regulated investment adviser. It does not issue loans, disburse money, compute official credit scores, or collect Aadhaar, PAN, or banking credentials.
+**A financial education and business planning platform for women entrepreneurs.**
 
 ---
 
-## Core Connected Journey
+## About the Project
 
-1. **Self-Reported Business Records** — Daily/monthly income and expense tracking with categories, search, filters, and CSV export.
-2. **Financial Passport** — User-controlled, downloadable PDF planning summary built strictly from recorded entries with clear data provenance (`self-reported` vs `sample/demo`).
-3. **Loan & EMI Simulator** — Fixed annual nominal rate with monthly reducing balance EMI calculator, zero-interest support, full amortization schedule, PDF export, and 3-scenario comparison.
-4. **Repayment Stress Simulator** — Evaluate 10%, 20%, 30%, or custom revenue dips and seasonal swings against obligations and savings buffers.
-5. **Business Growth Planner** — Compare Best, Base, and Worst illustrative scenarios from user-adjustable assumptions with break-even estimates and action checklists.
-6. **HerRise Guide (AI Coach) & Beginner's Manual** — Multilingual educational assistant across 8 Indian languages (`English`, `हिंदी`, `मराठी`, `தமிழ்`, `తెలుగు`, `বাংলা`, `ગુજરાતી`, `ಕನ್ನಡ`) with backend-only optional Gemini integration, explicit user consent gating, deterministic local Demo Guidance fallback, plus a dedicated **Beginner's Step-by-Step Guide** (`/guide`) and **1-Minute Interactive Tour**.
-7. **Government Scheme Navigator & Demo Mentors** — Searchable scheme guide cards with verification instructions, plus fictional Demo Mentor slot booking, consultation history, and Admin management console.
-8. **Voice-to-Finance AI** — Multilingual (Hindi, Marathi, English) voice/text bookkeeping assistant with explicit mic permission, editable transaction drafts, ambiguity detection, and cash-surplus breakdown before saving to MongoDB (`/api/voice/parse`).
-9. **AI Business Digital Twin (`/business-digital-twin`)** — Deterministic Optimistic/Expected/Conservative what-if simulator with baseline ledger pull, break-even & investment recovery tracking, sensitivity sliders, scenario saving/comparison, and Growth Planner handoff.
-10. **AI Loan Document Decoder (`/loan-document-decoder`)** — Short-lived in-memory PDF Key Fact Statement (KFS) & offer parser with source excerpts/page numbers, PII masking, apparent EMI mismatch flags, EMI calculator cross-check, and PDF summary download.
-11. **Financial Fraud & Scam Awareness Shield (`/fraud-shield`)** — Explainable rule-based screening for upfront fees, OTP/PIN requests, artificial urgency, guaranteed approvals, shortened links (never fetched/visited), and interactive scam-spotting training.
+HerRise AI is a student project focused on helping women who run small businesses, such as tailoring shops, tiffin services, and beauty parlours.
+
+The idea is to help them manage their income and expenses, understand loans, and explore the possible financial impact of their business decisions.
+
+---
+
+## Main Features
+
+- **Business Dashboard:** Track daily income and expenses.
+- **Financial Digital Twin:** Compare different business scenarios before making a financial decision.
+- **EMI Calculator:** Calculate monthly loan repayments.
+- **Financial Passport:** Generate a summary of business records.
+- **Voice-to-Finance:** Add transactions using voice or text.
+- **Loan Decoder:** Understand important terms in loan documents.
+- **Fraud Awareness:** Identify common warning signs in suspicious messages.
+- **Financial Guide:** Learn basic financial concepts and explore government schemes.
+- **Growth Planner:** Explore possible business growth scenarios.
 
 ---
 
 ## Tech Stack
 
-- **Frontend (`/client`):** React 18 (Vite, JSX), Tailwind CSS, React Router, TanStack Query, Recharts, Lucide React, Framer Motion, React Hook Form + Zod, i18next (`en`, `hi`, `mr`, `ta`, `te`, `bn`, `gu`, `kn`), Axios, jsPDF + jspdf-autotable.
-- **Backend (`/server`):** Node.js, Express.js, MongoDB + Mongoose, JWT in secure `httpOnly` cookies, bcryptjs, Helmet, CORS, express-rate-limit, Zod.
+- **Frontend:** React.js, Tailwind CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB
+- **AI Integration:** Google Gemini API (optional)
+- **Deployment:** Vercel
 
 ---
 
-## Setup & Running Locally
+## Getting Started
 
-### 1. Prerequisites
-- **Node.js** v20+ and **npm**
-- **MongoDB** (Local Community Server at `mongodb://127.0.0.1:27017/herrise_ai` or MongoDB Atlas URI)
-  > Note: If MongoDB is unavailable during local evaluation and `ENABLE_DEMO_FALLBACK=true` is set in `server/.env`, the server starts in a clearly labeled **Non-Persistent Demo Preview** mode so every UI workflow remains testable in memory.
+**Requirements:** Node.js 20+ and MongoDB.
 
-### 2. Environment Files
-Copy the example environment files and configure your secrets:
+Clone the repository and configure the environment files using the provided examples (`server/.env.example` and `client/.env.example`).
 
-```bash
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-```
-
-Key `server/.env` variables:
-- `MONGODB_URI=mongodb://127.0.0.1:27017/herrise_ai`
-- `JWT_SECRET=<long-random-secret>`
-- `CLIENT_ORIGIN=http://localhost:5173`
-- `GEMINI_API_KEY=` *(optional; kept strictly server-side and only invoked when the user grants external AI consent)*
-- `BHASHINI_API_KEY=` & `BHASHINI_USER_ID=` *(optional; when omitted, Voice-to-Finance uses Browser Web Speech API with manual text & sample fallback)*
-- `OCR_API_KEY=` *(optional; when omitted, Loan Document Decoder parses digital text-layer PDFs via `pdf-parse` and reports honestly when scanned PDFs/images cannot be read)*
-
-### 3. Install Dependencies
+Run the following commands:
 
 ```bash
 npm run install:all
-```
-
-### 4. Seed Fictional Demo Data (into MongoDB)
-
-```bash
 npm run seed
-```
-
-### 5. Run Frontend & Backend Simultaneously
-
-```bash
 npm run dev
 ```
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:5000/api`
+
+To run the available tests:
+
+```bash
+npm test
+```
 
 ---
 
-## Fictional Demo Accounts
+## Live Demo
 
-All demo personas and financial records are 100% fictional:
+https://herrise-ai.vercel.app
 
-| Role | Name | Email | Password |
-| :--- | :--- | :--- | :--- |
-| **Entrepreneur** | Asha Patil (*Asha Tiffin Services, Pune*) | `asha@herrise.demo` | `HerRiseDemo@2026` |
-| **Demo Mentor** | Meera Deshmukh | `mentor@herrise.demo` | `HerRiseDemo@2026` |
-| **Admin** | HerRise Demo Admin | `admin@herrise.demo` | `HerRiseDemo@2026` |
-
-You can also click **Explore Demo** on the Landing Page or use the quick role buttons on `/login`.
+Select **Explore Demo** to explore the platform using fictional business data.
 
 ---
 
-## Scripts
+## Current Status
 
-- `npm run dev` — Run Express backend and Vite frontend concurrently
-- `npm run build` — Production build of the React frontend (`/client/dist`)
-- `npm run seed` — Seed fictional demo data into MongoDB
-- `npm test` — Run backend (EMI, stress, growth, auth, ownership, booking) and frontend (EMI & i18n) tests
+HerRise AI is currently a student prototype. The financial simulations are based on mathematical calculations and user-provided assumptions.
+
+External AI, speech, and OCR integrations depend on their configuration. Further testing and real-user validation are planned.
+
+AI-assisted development tools were used during prototyping.
+
+The platform is intended for financial education and planning, not lending or official financial advice.
+
+---
+
+## Team
+
+- **Adarsh Singh**
+- **Khushi Kumari**
+
+Computer Engineering, Second Year  
+Bharati Vidyapeeth College of Engineering, Pune
+
+---
+
+## Future Plans
+
+- Improve regional language support.
+- Conduct testing with small business owners.
+- Improve accessibility and security.
+- Explore collaboration with women entrepreneurship communities.
