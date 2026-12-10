@@ -5,7 +5,7 @@ import { BusinessProfile } from '../models/BusinessProfile.js';
 import { SavingsGoal } from '../models/SavingsGoal.js';
 import { User } from '../models/User.js';
 import { demoStore } from '../services/demoStore.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, setAuthCookie, signAuthToken } from '../middleware/auth.js';
 import { validateBody } from '../middleware/errorHandler.js';
 
 const router = express.Router();
@@ -103,6 +103,7 @@ router.put('/profile', requireAuth, validateBody(profileSchema), async (req, res
       if (user) {
         user.onboardingCompleted = true;
         if (preferredLanguage) user.preferredLanguage = preferredLanguage;
+        setAuthCookie(res, signAuthToken(user, profile), req);
       }
     }
 
@@ -115,9 +116,13 @@ router.put('/profile', requireAuth, validateBody(profileSchema), async (req, res
 router.get('/savings-goals', requireAuth, async (req, res, next) => {
   try {
     const userId = req.user.id;
-    const goals = isDbConnected()
-      ? await SavingsGoal.find({ userId }).sort({ createdAt: -1 }).lean()
-      : demoStore.savingsGoals.filter((g) => String(g.userId) === userId);
+    let goals;
+    if (isDbConnected()) {
+      goals = await SavingsGoal.find({ userId }).sort({ createdAt: -1 }).lean();
+    } else {
+      await demoStore.ensureSeeded();
+      goals = demoStore.savingsGoals.filter((g) => String(g.userId) === userId);
+    }
     return res.json({ savingsGoals: goals });
   } catch (err) {
     return next(err);

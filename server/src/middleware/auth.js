@@ -6,32 +6,56 @@ import { demoStore } from '../services/demoStore.js';
 
 export const COOKIE_NAME = 'herrise_token';
 
-export function signAuthToken(user) {
-  return jwt.sign(
-    {
-      sub: String(user._id || user.id),
-      role: user.role,
-    },
-    env.jwtSecret,
-    { expiresIn: env.jwtExpiresIn }
+function isSecureRequest(req) {
+  if (!req) return env.nodeEnv === 'production' && Boolean(process.env.VERCEL);
+  return Boolean(
+    req.secure ||
+      req.headers?.['x-forwarded-proto'] === 'https' ||
+      process.env.VERCEL
   );
 }
 
-export function setAuthCookie(res, token) {
+export function signAuthToken(user, profileSnapshot = null) {
+  const payload = {
+    sub: String(user._id || user.id),
+    role: user.role,
+    name: user.name,
+    email: user.email,
+    preferredLanguage: user.preferredLanguage || 'en',
+    onboardingCompleted: Boolean(user.onboardingCompleted),
+    aiExternalConsent: Boolean(user.aiExternalConsent),
+    isDemoAccount: Boolean(user.isDemoAccount),
+  };
+  if (profileSnapshot) {
+    payload.profileSnapshot = {
+      displayName: profileSnapshot.displayName,
+      businessName: profileSnapshot.businessName,
+      category: profileSnapshot.category,
+      city: profileSnapshot.city,
+      state: profileSnapshot.state,
+      operatingPeriodMonths: profileSnapshot.operatingPeriodMonths,
+      approxMonthlySales: profileSnapshot.approxMonthlySales,
+      approxMonthlyExpenses: profileSnapshot.approxMonthlyExpenses,
+    };
+  }
+  return jwt.sign(payload, env.jwtSecret, { expiresIn: env.jwtExpiresIn });
+}
+
+export function setAuthCookie(res, token, req = null) {
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: env.nodeEnv === 'production',
+    secure: isSecureRequest(req),
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   });
 }
 
-export function clearAuthCookie(res) {
+export function clearAuthCookie(res, req = null) {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: env.nodeEnv === 'production',
+    secure: isSecureRequest(req),
     path: '/',
   });
 }
@@ -49,7 +73,10 @@ export async function requireAuth(req, res, next) {
     if (isDbConnected()) {
       user = await User.findById(payload.sub).lean();
     } else {
-      user = demoStore.findUserById(payload.sub);
+      await demoStore.ensureSeeded();
+      user =
+        demoStore.findUserById(payload.sub) ||
+        demoStore.rehydrateUserFromToken(payload);
     }
 
     if (!user) {

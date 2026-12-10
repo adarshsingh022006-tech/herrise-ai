@@ -156,3 +156,60 @@ test('Demo entrepreneur can book and cancel a mentor slot, and admin can access 
   const overview = await overviewRes.json();
   assert.ok(overview.stats.totalUsers >= 3);
 });
+
+test('Signed session cookie rehydrates registered user & profile across cold serverless instances', async () => {
+  const regRes = await fetch(`${baseUrl}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Kavita Serverless',
+      email: 'kavita.serverless@example.com',
+      password: 'Password123!',
+      preferredLanguage: 'mr',
+    }),
+  });
+  assert.equal(regRes.status, 201);
+  let cookie = extractCookie(regRes);
+
+  const onboardRes = await fetch(`${baseUrl}/business/profile`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({
+      displayName: 'Kavita Serverless',
+      preferredLanguage: 'mr',
+      businessName: 'Kavita Boutique',
+      category: 'tailoring',
+      city: 'Pune',
+      state: 'Maharashtra',
+      operatingPeriodMonths: 10,
+      approxMonthlySales: 30000,
+      approxMonthlyExpenses: 18000,
+      financialGoals: ['Build emergency buffer'],
+    }),
+  });
+  assert.equal(onboardRes.status, 200);
+  const refreshedCookie = extractCookie(onboardRes);
+  if (refreshedCookie) cookie = refreshedCookie;
+
+  // Simulate hitting a brand-new cold serverless container where demoStore memory was wiped
+  demoStore.initialized = false;
+  demoStore.initPromise = null;
+  demoStore.users = [];
+  demoStore.profiles = [];
+
+  const meRes = await fetch(`${baseUrl}/auth/me`, {
+    headers: { Cookie: cookie },
+  });
+  assert.equal(meRes.status, 200);
+  const meData = await meRes.json();
+  assert.equal(meData.user.email, 'kavita.serverless@example.com');
+  assert.equal(meData.user.onboardingCompleted, true);
+  assert.equal(meData.user.preferredLanguage, 'mr');
+
+  const profRes = await fetch(`${baseUrl}/business/profile`, {
+    headers: { Cookie: cookie },
+  });
+  assert.equal(profRes.status, 200);
+  const profData = await profRes.json();
+  assert.equal(profData.profile.businessName, 'Kavita Boutique');
+});

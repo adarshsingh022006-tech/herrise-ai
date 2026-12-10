@@ -29,7 +29,7 @@ const registerSchema = z.object({
 export default function AuthPage({ mode = 'login' }) {
   const isRegister = mode === 'register';
   const { t, i18n } = useTranslation();
-  const { login, register: registerUser, demoLogin } = useAuth();
+  const { login, register: registerUser, demoLogin, storageMode } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [demoLoadingRole, setDemoLoadingRole] = useState(null);
@@ -108,6 +108,13 @@ export default function AuthPage({ mode = 'login' }) {
               ? 'Start tracking business cash flow and financial plans in minutes.'
               : 'Access your business records, Financial Passport, and planning simulators.'}
           </p>
+
+          {storageMode === 'non-persistent-preview' && (
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+              <strong>Demo Preview Mode (No Cloud DB Connected):</strong> Newly registered accounts live in temporary server memory for your active session; for always-ready demo exploration, use{' '}
+              <strong>Instant Fictional Demo Access</strong> on the right.
+            </div>
+          )}
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
             {isRegister && (

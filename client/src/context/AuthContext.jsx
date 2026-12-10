@@ -49,6 +49,26 @@ export function AuthProvider({ children }) {
     refreshUser();
   }, [refreshUser]);
 
+  useEffect(() => {
+    const interceptorId = api.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        const status = error?.response?.status;
+        const url = error?.config?.url || '';
+        const isAuthEndpoint =
+          url.includes('/auth/login') ||
+          url.includes('/auth/register') ||
+          url.includes('/auth/demo-login') ||
+          url.includes('/auth/me');
+        if (status === 401 && !isAuthEndpoint) {
+          setUser(null);
+        }
+        return Promise.reject(error);
+      }
+    );
+    return () => api.interceptors.response.eject(interceptorId);
+  }, []);
+
   const login = async (credentials) => {
     const { data } = await api.post('/auth/login', credentials);
     setUser(data.user);

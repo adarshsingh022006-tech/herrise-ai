@@ -7,7 +7,7 @@ import { BusinessProfile } from '../models/BusinessProfile.js';
 import { Transaction } from '../models/Transaction.js';
 import { User } from '../models/User.js';
 import { demoStore } from '../services/demoStore.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, setAuthCookie, signAuthToken } from '../middleware/auth.js';
 import { validateBody } from '../middleware/errorHandler.js';
 import { summarizeTransactions } from '../utils/financialMath.js';
 import { generateCoachResponse } from '../services/aiCoachService.js';
@@ -50,8 +50,13 @@ router.patch('/consent', requireAuth, validateBody(consentSchema), async (req, r
     if (isDbConnected()) {
       await User.findByIdAndUpdate(req.user.id, { $set: { aiExternalConsent } });
     } else {
+      await demoStore.ensureSeeded();
       const user = demoStore.findUserById(req.user.id);
-      if (user) user.aiExternalConsent = aiExternalConsent;
+      if (user) {
+        user.aiExternalConsent = aiExternalConsent;
+        const profile = demoStore.profiles.find((p) => String(p.userId) === req.user.id) || null;
+        setAuthCookie(res, signAuthToken(user, profile), req);
+      }
     }
     return res.json({ aiExternalConsent });
   } catch (err) {

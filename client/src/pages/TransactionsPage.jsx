@@ -91,7 +91,8 @@ export default function TransactionsPage() {
     return transactions.filter((tx) => {
       if (filterType !== 'all' && tx.type !== filterType) return false;
       if (filterCategory !== 'all' && tx.category !== filterCategory) return false;
-      const txDate = new Date(tx.date).toISOString().slice(0, 10);
+      const d = new Date(tx.date);
+      const txDate = Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
       if (startDate && txDate < startDate) return false;
       if (endDate && txDate > endDate) return false;
       if (search.trim()) {

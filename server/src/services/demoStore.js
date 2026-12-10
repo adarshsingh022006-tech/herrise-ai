@@ -10,9 +10,14 @@ function genId() {
   return crypto.randomBytes(12).toString('hex');
 }
 
+function deterministicId(seedKey) {
+  return crypto.createHash('sha256').update(`herrise:${seedKey}`).digest('hex').slice(0, 24);
+}
+
 class DemoStore {
   constructor() {
     this.initialized = false;
+    this.initPromise = null;
     this.users = [];
     this.profiles = [];
     this.transactions = [];
@@ -33,11 +38,19 @@ class DemoStore {
 
   async ensureSeeded() {
     if (this.initialized) return;
+    if (!this.initPromise) {
+      this.initPromise = this._seedInternal();
+    }
+    await this.initPromise;
+  }
+
+  async _seedInternal() {
+    if (this.initialized) return;
     const data = await buildSeedDataset();
     const userIdByKey = {};
 
     this.users = data.users.map((u) => {
-      const id = genId();
+      const id = deterministicId(`user:${u.key}`);
       userIdByKey[u.key] = id;
       return {
         _id: id,
@@ -57,7 +70,7 @@ class DemoStore {
     const ashaId = userIdByKey.asha;
     this.profiles = [
       {
-        _id: genId(),
+        _id: deterministicId('profile:asha'),
         userId: ashaId,
         ...data.ashaProfile,
         createdAt: new Date(),
@@ -65,26 +78,26 @@ class DemoStore {
       },
     ];
 
-    this.transactions = data.ashaTransactions.map((tx) => ({
-      _id: genId(),
+    this.transactions = data.ashaTransactions.map((tx, idx) => ({
+      _id: deterministicId(`tx:asha:${idx}`),
       userId: ashaId,
       ...tx,
       createdAt: new Date(),
       updatedAt: new Date(),
     }));
 
-    this.savingsGoals = data.ashaSavingsGoals.map((g) => ({
-      _id: genId(),
+    this.savingsGoals = data.ashaSavingsGoals.map((g, idx) => ({
+      _id: deterministicId(`goal:asha:${idx}`),
       userId: ashaId,
       ...g,
       createdAt: new Date(),
       updatedAt: new Date(),
     }));
 
-    this.loanScenarios = data.ashaLoanScenarios.map((ls) => {
+    this.loanScenarios = data.ashaLoanScenarios.map((ls, idx) => {
       const calc = calculateEMI(ls);
       return {
-        _id: genId(),
+        _id: deterministicId(`loan:asha:${idx}`),
         userId: ashaId,
         ...ls,
         monthlyEmi: calc.monthlyEmi,
@@ -96,10 +109,10 @@ class DemoStore {
       };
     });
 
-    this.growthScenarios = data.ashaGrowthScenarios.map((gs) => {
+    this.growthScenarios = data.ashaGrowthScenarios.map((gs, idx) => {
       const calc = calculateGrowthSimulation(gs);
       return {
-        _id: genId(),
+        _id: deterministicId(`growth:asha:${idx}`),
         userId: ashaId,
         ...gs,
         projectedMonthlySurplusBase: calc.scenarios.base.projectedMonthlySurplus,
@@ -109,10 +122,10 @@ class DemoStore {
       };
     });
 
-    this.businessTwinScenarios = data.ashaBusinessTwinScenarios.map((ts) => {
+    this.businessTwinScenarios = data.ashaBusinessTwinScenarios.map((ts, idx) => {
       const sim = calculateBusinessTwinSimulation(ts);
       return {
-        _id: genId(),
+        _id: deterministicId(`twin:asha:${idx}`),
         userId: ashaId,
         ...ts,
         expectedMonthlyNetCashFlow: sim.scenarios.expected.projectedMonthlyNetCashFlow,
@@ -125,7 +138,7 @@ class DemoStore {
 
     const mentorIdByKey = {};
     this.mentors = data.mentors.map((m) => {
-      const id = genId();
+      const id = deterministicId(`mentor:${m.key}`);
       mentorIdByKey[m.key] = id;
       return {
         _id: id,
@@ -144,9 +157,9 @@ class DemoStore {
     });
 
     let bookedSlot = null;
-    this.availabilities = data.availabilityTemplates.map((slot) => {
+    this.availabilities = data.availabilityTemplates.map((slot, idx) => {
       const record = {
-        _id: genId(),
+        _id: deterministicId(`slot:${slot.mentorKey}:${idx}`),
         mentorId: mentorIdByKey[slot.mentorKey],
         date: slot.date,
         timeSlot: slot.timeSlot,
@@ -161,7 +174,7 @@ class DemoStore {
     if (bookedSlot) {
       this.bookings = [
         {
-          _id: genId(),
+          _id: deterministicId('booking:asha:0'),
           userId: ashaId,
           mentorId: bookedSlot.mentorId,
           availabilityId: bookedSlot._id,
@@ -181,15 +194,15 @@ class DemoStore {
       ];
     }
 
-    this.schemes = data.schemes.map((s) => ({
-      _id: genId(),
+    this.schemes = data.schemes.map((s, idx) => ({
+      _id: deterministicId(`scheme:${idx}`),
       ...s,
       createdAt: new Date(),
       updatedAt: new Date(),
     }));
 
-    this.educationalContent = data.educationalContent.map((c) => ({
-      _id: genId(),
+    this.educationalContent = data.educationalContent.map((c, idx) => ({
+      _id: deterministicId(`content:${idx}`),
       ...c,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -197,7 +210,7 @@ class DemoStore {
 
     this.feedback = [
       {
-        _id: genId(),
+        _id: deterministicId('feedback:0'),
         userId: ashaId,
         role: 'entrepreneur',
         category: 'usability',
@@ -222,6 +235,55 @@ class DemoStore {
 
   findUserByEmail(email) {
     return this.users.find((u) => u.email.toLowerCase() === String(email).toLowerCase()) || null;
+  }
+
+  rehydrateUserFromToken(payload) {
+    if (!payload?.sub || !payload?.email) return null;
+    const existing = this.findUserById(payload.sub) || this.findUserByEmail(payload.email);
+    if (existing) {
+      // Keep non-demo serverless state aligned with latest signed cookie claims
+      if (!existing.isDemoAccount) {
+        existing.name = payload.name || existing.name;
+        existing.preferredLanguage = payload.preferredLanguage || existing.preferredLanguage;
+        existing.onboardingCompleted =
+          typeof payload.onboardingCompleted === 'boolean'
+            ? payload.onboardingCompleted
+            : existing.onboardingCompleted;
+        existing.aiExternalConsent =
+          typeof payload.aiExternalConsent === 'boolean'
+            ? payload.aiExternalConsent
+            : existing.aiExternalConsent;
+      }
+      return existing;
+    }
+
+    const user = {
+      _id: String(payload.sub),
+      name: payload.name || 'Entrepreneur',
+      email: String(payload.email).toLowerCase(),
+      passwordHash: '',
+      role: payload.role || 'entrepreneur',
+      preferredLanguage: payload.preferredLanguage || 'en',
+      onboardingCompleted: Boolean(payload.onboardingCompleted),
+      aiExternalConsent: Boolean(payload.aiExternalConsent),
+      isDemoAccount: Boolean(payload.isDemoAccount),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.users.push(user);
+
+    if (payload.profileSnapshot && !this.profiles.some((p) => String(p.userId) === user._id)) {
+      this.profiles.push({
+        _id: deterministicId(`profile:${user._id}`),
+        userId: user._id,
+        ...payload.profileSnapshot,
+        dataProvenance: 'self-reported',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+    }
+
+    return user;
   }
 }
 

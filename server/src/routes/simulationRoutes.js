@@ -56,11 +56,15 @@ router.post('/loans/simulate', validateBody(emiInputSchema), (req, res) => {
 router.get('/loans/scenarios', requireAuth, async (req, res, next) => {
   try {
     const userId = req.user.id;
-    const scenarios = isDbConnected()
-      ? await LoanScenario.find({ userId }).sort({ createdAt: -1 }).lean()
-      : demoStore.loanScenarios
-          .filter((s) => String(s.userId) === userId)
-          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    let scenarios;
+    if (isDbConnected()) {
+      scenarios = await LoanScenario.find({ userId }).sort({ createdAt: -1 }).lean();
+    } else {
+      await demoStore.ensureSeeded();
+      scenarios = demoStore.loanScenarios
+        .filter((s) => String(s.userId) === userId)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
 
     return res.json({ scenarios });
   } catch (err) {
@@ -128,11 +132,15 @@ router.post('/loans/stress-simulate', requireAuth, validateBody(stressInputSchem
 router.get('/growth/scenarios', requireAuth, async (req, res, next) => {
   try {
     const userId = req.user.id;
-    const scenarios = isDbConnected()
-      ? await GrowthScenario.find({ userId }).sort({ createdAt: -1 }).lean()
-      : demoStore.growthScenarios
-          .filter((s) => String(s.userId) === userId)
-          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    let scenarios;
+    if (isDbConnected()) {
+      scenarios = await GrowthScenario.find({ userId }).sort({ createdAt: -1 }).lean();
+    } else {
+      await demoStore.ensureSeeded();
+      scenarios = demoStore.growthScenarios
+        .filter((s) => String(s.userId) === userId)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    }
 
     return res.json({ scenarios });
   } catch (err) {

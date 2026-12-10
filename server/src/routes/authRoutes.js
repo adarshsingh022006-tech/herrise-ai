@@ -108,7 +108,7 @@ router.post('/register', validateBody(registerSchema), async (req, res, next) =>
     }
 
     const token = signAuthToken(createdUser);
-    setAuthCookie(res, token);
+    setAuthCookie(res, token, req);
 
     return res.status(201).json({
       user: serializeUser(createdUser),
@@ -132,12 +132,18 @@ router.post('/login', validateBody(loginSchema), async (req, res, next) => {
       user = demoStore.findUserByEmail(normalizedEmail);
     }
 
-    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    if (!user || !user.passwordHash || !(await bcrypt.compare(password, user.passwordHash))) {
+      if (!user && !isDbConnected()) {
+        return res.status(401).json({
+          error:
+            'Account not found in this Non-Persistent Preview instance (no MongoDB connected). Please register again or use Instant Demo Access.',
+        });
+      }
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
     const token = signAuthToken(user);
-    setAuthCookie(res, token);
+    setAuthCookie(res, token, req);
 
     return res.json({
       user: serializeUser(user),
@@ -173,7 +179,7 @@ router.post('/demo-login', validateBody(demoLoginSchema), async (req, res, next)
     }
 
     const token = signAuthToken(user);
-    setAuthCookie(res, token);
+    setAuthCookie(res, token, req);
 
     return res.json({
       user: serializeUser(user),
@@ -184,8 +190,8 @@ router.post('/demo-login', validateBody(demoLoginSchema), async (req, res, next)
   }
 });
 
-router.post('/logout', (_req, res) => {
-  clearAuthCookie(res);
+router.post('/logout', (req, res) => {
+  clearAuthCookie(res, req);
   return res.json({ message: 'Logged out successfully.' });
 });
 
@@ -207,8 +213,13 @@ router.patch('/preferences', requireAuth, validateBody(preferencesSchema), async
         { new: true }
       );
     } else {
+      await demoStore.ensureSeeded();
       user = demoStore.findUserById(req.user.id);
-      if (user) Object.assign(user, updates, { updatedAt: new Date() });
+      if (user) {
+        Object.assign(user, updates, { updatedAt: new Date() });
+        const profile = demoStore.profiles.find((p) => String(p.userId) === req.user.id) || null;
+        setAuthCookie(res, signAuthToken(user, profile), req);
+      }
     }
     if (!user) return res.status(404).json({ error: 'User not found.' });
     return res.json({ user: serializeUser(user) });
