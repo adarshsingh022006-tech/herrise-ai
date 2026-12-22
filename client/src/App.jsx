@@ -27,6 +27,7 @@ import UserGuidePage from './pages/UserGuidePage';
 import BusinessDigitalTwinPage from './pages/BusinessDigitalTwinPage';
 import LoanDocumentDecoderPage from './pages/LoanDocumentDecoderPage';
 import FraudShieldPage from './pages/FraudShieldPage';
+import CommunitySavingsPage from './pages/CommunitySavingsPage';
 
 const queryClient = new QueryClient();
 
@@ -114,6 +115,14 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <LoanDocumentDecoderPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/community-savings"
+                  element={
+                    <ProtectedRoute>
+                      <CommunitySavingsPage />
                     </ProtectedRoute>
                   }
                 />

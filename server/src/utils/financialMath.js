@@ -639,3 +639,140 @@ export function calculateBusinessTwinSimulation({
     ],
   };
 }
+
+/**
+ * Flagship Module 3: Financial Decision Twin (Loan + Cash-Flow Decision Simulator).
+ * Computes Best-case, Normal-case, and Worst-case outcomes deterministically from user assumptions.
+ * Clearly labels all outputs as estimates — never guarantees approval or repayment capacity.
+ */
+export function calculateLoanDecisionTwin({
+  loanAmount,
+  interestRate,
+  loanDurationMonths,
+  currentMonthlyIncome,
+  monthlyOperatingExpenses,
+  existingCommitments = 0,
+  expectedIncomeImpactPercent = 10,
+  bestCaseDeltaPercent = 15,
+  worstCaseDeltaPercent = 20,
+}) {
+  const P = Number(loanAmount);
+  const rate = Number(interestRate);
+  const n = Math.trunc(Number(loanDurationMonths));
+  const income = Number(currentMonthlyIncome);
+  const opEx = Number(monthlyOperatingExpenses);
+  const existing = Number(existingCommitments || 0);
+  const baseImpact = Number(expectedIncomeImpactPercent || 0);
+  const bestDelta = Math.abs(Number(bestCaseDeltaPercent || 15));
+  const worstDelta = Math.abs(Number(worstCaseDeltaPercent || 20));
+
+  if ([income, opEx, existing].some((v) => !Number.isFinite(v) || v < 0)) {
+    throw new Error('Monthly income, operating expenses, and existing commitments must be non-negative.');
+  }
+  if (!Number.isFinite(baseImpact) || baseImpact < -80 || baseImpact > 200) {
+    throw new Error('Expected income change must be between -80% and +200%.');
+  }
+
+  const emiResult = calculateEMI({
+    principal: P,
+    annualRate: rate,
+    tenureMonths: n,
+    processingFee: 0,
+  });
+
+  const estimatedEmi = emiResult.monthlyEmi;
+  const baselineSurplusBeforeNewEmi = income - opEx - existing;
+
+  function buildDecisionCase(key, label, incomeChangePct) {
+    const projectedIncome = Math.max(0, income * (1 + incomeChangePct / 100));
+    const cashFlowBeforeEmi = projectedIncome - opEx - existing;
+    const estimatedMonthlyCashFlow = cashFlowBeforeEmi - estimatedEmi;
+
+    let affordabilityIndicator = 'Estimated Comfortable Buffer';
+    let affordabilityTone = 'emerald';
+    if (estimatedMonthlyCashFlow < 0) {
+      affordabilityIndicator = 'Negative Cash-Flow Risk';
+      affordabilityTone = 'coral';
+    } else if (estimatedMonthlyCashFlow < Math.max(2000, estimatedEmi * 0.25)) {
+      affordabilityIndicator = 'Tight Cash-Flow Cushion';
+      affordabilityTone = 'amber';
+    }
+
+    const emiCoverageRatio =
+      estimatedEmi > 0 ? round2(cashFlowBeforeEmi / estimatedEmi) : null;
+
+    // 12-month (or full tenure if shorter) projection
+    const horizon = Math.min(12, n);
+    const series = Array.from({ length: horizon }, (_, idx) => ({
+      month: idx + 1,
+      monthLabel: `M${idx + 1}`,
+      monthlyCashFlow: roundDisplay(estimatedMonthlyCashFlow),
+      cumulativeCashFlow: roundDisplay(estimatedMonthlyCashFlow * (idx + 1)),
+    }));
+
+    return {
+      key,
+      label,
+      incomeChangePercent: round2(incomeChangePct),
+      projectedMonthlyIncome: roundDisplay(projectedIncome),
+      monthlyOperatingExpenses: roundDisplay(opEx),
+      existingCommitments: roundDisplay(existing),
+      estimatedEmi,
+      cashFlowBeforeNewEmi: roundDisplay(cashFlowBeforeEmi),
+      estimatedMonthlyCashFlow: roundDisplay(estimatedMonthlyCashFlow),
+      affordabilityIndicator,
+      affordabilityTone,
+      emiCoverageRatio,
+      series,
+    };
+  }
+
+  const bestCase = buildDecisionCase('best', 'Best-Case Scenario', baseImpact + bestDelta);
+  const normalCase = buildDecisionCase('normal', 'Normal-Case Scenario', baseImpact);
+  const worstCase = buildDecisionCase(
+    'worst',
+    'Worst-Case Scenario',
+    Math.max(-80, baseImpact - worstDelta)
+  );
+
+  const horizon = Math.min(12, n);
+  const chartTimeline = Array.from({ length: horizon }, (_, idx) => ({
+    monthLabel: `Month ${idx + 1}`,
+    bestCashFlow: bestCase.series[idx].cumulativeCashFlow,
+    normalCashFlow: normalCase.series[idx].cumulativeCashFlow,
+    worstCashFlow: worstCase.series[idx].cumulativeCashFlow,
+  }));
+
+  return {
+    inputs: {
+      loanAmount: roundDisplay(P),
+      interestRate: round2(rate),
+      loanDurationMonths: n,
+      currentMonthlyIncome: roundDisplay(income),
+      monthlyOperatingExpenses: roundDisplay(opEx),
+      existingCommitments: roundDisplay(existing),
+      expectedIncomeImpactPercent: round2(baseImpact),
+      bestCaseDeltaPercent: round2(bestDelta),
+      worstCaseDeltaPercent: round2(worstDelta),
+    },
+    loanSummary: {
+      estimatedEmi,
+      totalRepayment: emiResult.totalScheduledRepayments,
+      totalInterest: emiResult.totalInterest,
+      baselineSurplusBeforeNewEmi: roundDisplay(baselineSurplusBeforeNewEmi),
+      interestModel: emiResult.interestModel,
+    },
+    scenarios: {
+      best: bestCase,
+      normal: normalCase,
+      worst: worstCase,
+    },
+    chartTimeline,
+    assumptions: [
+      `Reducing-balance EMI of ₹${estimatedEmi.toLocaleString('en-IN')}/month calculated on ₹${roundDisplay(P).toLocaleString('en-IN')} at ${round2(rate)}% p.a. over ${n} months.`,
+      `Operating expenses (₹${roundDisplay(opEx).toLocaleString('en-IN')}) and existing commitments (₹${roundDisplay(existing).toLocaleString('en-IN')}) are held steady across scenarios.`,
+      `Best-case assumes +${round2(baseImpact + bestDelta)}% income vs current; Normal assumes ${baseImpact >= 0 ? '+' : ''}${round2(baseImpact)}%; Worst assumes ${Math.max(-80, round2(baseImpact - worstDelta))}%.`,
+      'All outputs are estimates based strictly on your assumptions. HerRise AI does not guarantee business success, loan approval, or repayment capacity.',
+    ],
+  };
+}

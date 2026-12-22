@@ -385,6 +385,60 @@ export default function SettingsPage() {
               Submit Feedback
             </button>
           </form>
+
+          <div className="card-surface space-y-4 p-5 sm:p-6 lg:col-span-12">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                  Platform Plan & Partnership Architecture (Prototype Preview)
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Planned product tiers designed for solo micro-businesses, Samuh collectives, and NGO/SHG literacy programs. No paid checkout or active billing is enabled in this prototype.
+                </p>
+              </div>
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                Active Mode: Free Hackathon Demo
+              </span>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  tier: 'Starter (Freemium)',
+                  audience: 'Individual micro-entrepreneurs',
+                  details: 'Bookkeeping ledger, EMI math simulator, Fraud Shield, Scheme Navigator, and Financial Passport summary.',
+                },
+                {
+                  tier: 'Growth Pro (Planned)',
+                  audience: 'Scaling small businesses',
+                  details: 'Unlimited Financial Decision Twin scenarios, deep AI Document Decoder Q&A, and exportable multi-month PDF packs.',
+                },
+                {
+                  tier: 'Samuh Collective (Planned)',
+                  audience: 'Self-help & community groups',
+                  details: 'Shared member contribution ledger, transparent loan & repayment logs, and group coordinator summaries.',
+                },
+                {
+                  tier: 'Institutional & NGO',
+                  audience: 'Entrepreneurship & literacy cohorts',
+                  details: 'Multi-language cohort onboarding, training curriculum workflows, and non-sensitive aggregate program insights.',
+                },
+              ].map((plan) => (
+                <div
+                  key={plan.tier}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/40"
+                >
+                  <p className="text-xs font-bold text-slate-900 dark:text-white">{plan.tier}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                    {plan.audience}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {plan.details}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </AppShell>

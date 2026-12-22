@@ -83,8 +83,8 @@ export default function CoachPage() {
 
   return (
     <AppShell
-      title="HerRise Guide — Financial Education Coach"
-      subtitle="Ask questions about budgeting, bookkeeping, pricing, EMI math, and preparing for lenders or mentors."
+      title="AI Financial Assistant"
+      subtitle="Context-aware guidance on your cash flow, expenses, Financial Decision Twin, loan terms, and growth scenarios."
     >
       <DisclaimerBanner
         className="mb-4"

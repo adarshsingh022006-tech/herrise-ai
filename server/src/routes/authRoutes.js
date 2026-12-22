@@ -13,6 +13,7 @@ import { AIConversation } from '../models/AIConversation.js';
 import { ConsultationBooking } from '../models/ConsultationBooking.js';
 import { BusinessTwinScenario } from '../models/BusinessTwinScenario.js';
 import { FraudCheckReport } from '../models/FraudCheckReport.js';
+import { CommunityGroup } from '../models/CommunityGroup.js';
 import { demoStore } from '../services/demoStore.js';
 import {
   clearAuthCookie,
@@ -242,6 +243,7 @@ router.delete('/demo-records', requireAuth, async (req, res, next) => {
         ConsultationBooking.deleteMany({ userId }),
         BusinessTwinScenario.deleteMany({ userId }),
         FraudCheckReport.deleteMany({ userId }),
+        CommunityGroup.deleteMany({ userId }),
       ]);
     } else {
       demoStore.transactions = demoStore.transactions.filter((t) => String(t.userId) !== userId);
@@ -256,6 +258,9 @@ router.delete('/demo-records', requireAuth, async (req, res, next) => {
       );
       demoStore.fraudReports = (demoStore.fraudReports || []).filter(
         (r) => String(r.userId) !== userId
+      );
+      demoStore.communityGroups = (demoStore.communityGroups || []).filter(
+        (g) => String(g.userId) !== userId
       );
     }
 

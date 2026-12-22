@@ -85,10 +85,10 @@ export default function OnboardingPage() {
             Step 1 of Your Financial Workspace
           </span>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
-            Tell us about your micro-business
+            Tell us about your small business
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            We only collect non-sensitive business details needed to tailor your educational planning tools.
+            Designed for women founders, micro-businesses, self-employed owners, and community enterprises. Only basic non-sensitive details are needed.
           </p>
         </div>
 

@@ -5,34 +5,79 @@ import { BusinessTwinScenario } from '../models/BusinessTwinScenario.js';
 import { demoStore } from '../services/demoStore.js';
 import { requireAuth } from '../middleware/auth.js';
 import { validateBody } from '../middleware/errorHandler.js';
-import { calculateBusinessTwinSimulation } from '../utils/financialMath.js';
-import { explainBusinessTwin } from '../services/aiCoachService.js';
+import {
+  calculateBusinessTwinSimulation,
+  calculateLoanDecisionTwin,
+} from '../utils/financialMath.js';
+import {
+  explainBusinessTwin,
+  explainLoanDecisionTwin,
+} from '../services/aiCoachService.js';
 
 const router = express.Router();
 
+const LANG_ENUM = ['en', 'hi', 'mr', 'ta', 'te', 'bn', 'gu', 'kn'];
+
 const twinInputSchema = z.object({
   title: z.string().trim().max(140).optional().default('Digital Twin Simulation'),
-  currentMonthlyRevenue: z.coerce.number().min(0).max(100000000),
-  variableExpenses: z.coerce.number().min(0).max(100000000),
-  fixedExpenses: z.coerce.number().min(0).max(100000000),
+  scenarioType: z.enum(['loan_decision', 'equipment_investment']).optional().default('equipment_investment'),
+  currentMonthlyRevenue: z.coerce.number().min(0).max(100000000).optional().default(0),
+  variableExpenses: z.coerce.number().min(0).max(100000000).optional().default(0),
+  fixedExpenses: z.coerce.number().min(0).max(100000000).optional().default(0),
   extraInvestment: z.coerce.number().min(0).max(100000000).optional().default(0),
   additionalMonthlyCosts: z.coerce.number().min(0).max(100000000).optional().default(0),
-  expectedSalesChangePercent: z.coerce.number().min(-80).max(300),
+  expectedSalesChangePercent: z.coerce.number().min(-80).max(300).optional().default(20),
   forecastMonths: z.coerce.number().int().min(1).max(36).optional().default(6),
   optimisticDeltaPercent: z.coerce.number().min(0).max(100).optional().default(15),
   conservativeDeltaPercent: z.coerce.number().min(0).max(100).optional().default(15),
-  language: z.enum(['en', 'hi', 'mr', 'ta', 'te', 'bn', 'gu', 'kn']).optional().default('en'),
+  language: z.enum(LANG_ENUM).optional().default('en'),
+  includeAiExplanation: z.boolean().optional().default(true),
+});
+
+const loanDecisionSchema = z.object({
+  title: z.string().trim().max(140).optional().default('Loan Decision Twin'),
+  loanAmount: z.coerce.number().positive('Loan amount must be positive').max(100000000),
+  interestRate: z.coerce.number().min(0, 'Interest rate cannot be negative').max(100),
+  loanDurationMonths: z.coerce.number().int().min(1).max(360),
+  currentMonthlyIncome: z.coerce.number().min(0).max(100000000),
+  monthlyOperatingExpenses: z.coerce.number().min(0).max(100000000),
+  existingCommitments: z.coerce.number().min(0).max(100000000).optional().default(0),
+  expectedIncomeImpactPercent: z.coerce.number().min(-80).max(200).optional().default(10),
+  bestCaseDeltaPercent: z.coerce.number().min(0).max(100).optional().default(15),
+  worstCaseDeltaPercent: z.coerce.number().min(0).max(80).optional().default(20),
+  language: z.enum(LANG_ENUM).optional().default('en'),
   includeAiExplanation: z.boolean().optional().default(true),
 });
 
 router.post('/simulate', requireAuth, validateBody(twinInputSchema), async (req, res, next) => {
   try {
-    const { language, includeAiExplanation, title: _title, ...calcInputs } = req.validated;
+    const { language, includeAiExplanation, title: _title, scenarioType: _st, ...calcInputs } =
+      req.validated;
     const simulation = calculateBusinessTwinSimulation(calcInputs);
 
     let explanation = null;
     if (includeAiExplanation) {
       explanation = await explainBusinessTwin({
+        simulation,
+        language,
+        aiExternalConsent: req.user.aiExternalConsent,
+      });
+    }
+
+    return res.json({ simulation, explanation });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.post('/simulate-loan', requireAuth, validateBody(loanDecisionSchema), async (req, res, next) => {
+  try {
+    const { language, includeAiExplanation, title: _title, ...calcInputs } = req.validated;
+    const simulation = calculateLoanDecisionTwin(calcInputs);
+
+    let explanation = null;
+    if (includeAiExplanation) {
+      explanation = await explainLoanDecisionTwin({
         simulation,
         language,
         aiExternalConsent: req.user.aiExternalConsent,
@@ -59,20 +104,47 @@ router.get('/scenarios', requireAuth, async (req, res, next) => {
   }
 });
 
-router.post('/scenarios', requireAuth, validateBody(twinInputSchema), async (req, res, next) => {
+router.post('/scenarios', requireAuth, async (req, res, next) => {
   try {
-    const { title, language: _lang, includeAiExplanation: _inc, ...calcInputs } = req.validated;
-    const simulation = calculateBusinessTwinSimulation(calcInputs);
+    const isLoanDecision = req.body?.scenarioType === 'loan_decision';
+    let payload;
+    let simulation;
 
-    const payload = {
-      userId: req.user.id,
-      title: title || 'Saved Business Twin Scenario',
-      ...calcInputs,
-      expectedMonthlyNetCashFlow: simulation.scenarios.expected.projectedMonthlyNetCashFlow,
-      conservativeRecovered: simulation.scenarios.conservative.investmentRecovered,
-      expectedBreakEvenMonths: simulation.scenarios.expected.estimatedBreakEvenMonths,
-      provenance: 'self-reported',
-    };
+    if (isLoanDecision) {
+      const parsed = loanDecisionSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid inputs.' });
+      }
+      const { title, language: _l, includeAiExplanation: _i, ...calcInputs } = parsed.data;
+      simulation = calculateLoanDecisionTwin(calcInputs);
+      payload = {
+        userId: req.user.id,
+        title: title || 'Saved Loan Decision Twin',
+        scenarioType: 'loan_decision',
+        ...calcInputs,
+        estimatedEmi: simulation.loanSummary.estimatedEmi,
+        normalMonthlyCashFlow: simulation.scenarios.normal.estimatedMonthlyCashFlow,
+        worstMonthlyCashFlow: simulation.scenarios.worst.estimatedMonthlyCashFlow,
+        provenance: 'self-reported',
+      };
+    } else {
+      const parsed = twinInputSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid inputs.' });
+      }
+      const { title, language: _l, includeAiExplanation: _i, ...calcInputs } = parsed.data;
+      simulation = calculateBusinessTwinSimulation(calcInputs);
+      payload = {
+        userId: req.user.id,
+        title: title || 'Saved Business Twin Scenario',
+        scenarioType: 'equipment_investment',
+        ...calcInputs,
+        expectedMonthlyNetCashFlow: simulation.scenarios.expected.projectedMonthlyNetCashFlow,
+        conservativeRecovered: simulation.scenarios.conservative.investmentRecovered,
+        expectedBreakEvenMonths: simulation.scenarios.expected.estimatedBreakEvenMonths,
+        provenance: 'self-reported',
+      };
+    }
 
     let scenario;
     if (isDbConnected()) {

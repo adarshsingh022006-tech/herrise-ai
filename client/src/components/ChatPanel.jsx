@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom';
 import { Bot, Send, Sparkles, Trash2 } from 'lucide-react';
 
 const PROMPT_CHIPS = [
-  'How does reducing balance EMI work?',
-  'How should I price my tiffin or tailoring orders?',
-  'How do I separate business and household cash?',
-  'What questions should I ask a lender before borrowing?',
-  'How do I use my Financial Passport?',
+  'Analyze my monthly income and top expenses',
+  'How would a ₹2,00,000 loan affect my cash flow?',
+  'Explain reducing balance EMI and prepayment terms',
+  'How can a Samuh savings group support working capital?',
+  'How do I price my products without losing cash flow?',
 ];
 
 export function ChatPanel({
@@ -22,19 +22,19 @@ export function ChatPanel({
     <div className="card-surface flex h-[600px] flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-emerald-600 text-white">
             <Bot className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">HerRise Guide</h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-700 dark:bg-violet-950/60 dark:text-violet-300">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">AI Financial Assistant</h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                 <Sparkles className="h-3 w-3" />
                 {modeLabel}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Educational business literacy assistant (not regulated financial advice)
+              Context-aware financial education & cash-flow Q&A (not regulated financial advice)
             </p>
           </div>
         </div>

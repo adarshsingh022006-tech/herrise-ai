@@ -91,7 +91,40 @@ export default function GrowthPlannerPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="card-surface space-y-4 p-5 sm:p-6 lg:col-span-5">
-          <h2 className="text-base font-bold">Growth Assumptions</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-bold">Growth Assumptions</h2>
+            <span className="text-[11px] font-semibold text-slate-500">Quick Scenarios</span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              {
+                label: 'Sales +25%',
+                patch: { title: 'Monthly Sales +25% Expansion', salesChangePercent: 25, expenseChangePercent: 12, expansionCost: 25000 },
+              },
+              {
+                label: 'Expenses +15%',
+                patch: { title: 'Operating Costs Rise +15%', salesChangePercent: 5, expenseChangePercent: 15, expansionCost: 0 },
+              },
+              {
+                label: 'New Location / Capital',
+                patch: { title: 'Open 2nd Kiosk / Extra Capital', salesChangePercent: 45, expenseChangePercent: 32, expansionCost: 120000 },
+              },
+              {
+                label: 'Demand Dip -20%',
+                patch: { title: 'Seasonal Demand Dip (-20%)', salesChangePercent: -20, expenseChangePercent: -5, expansionCost: 0 },
+              },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setForm((p) => ({ ...p, ...preset.patch }))}
+                className="rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-200"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
 
           <div>
             <label htmlFor="gr-title" className="mb-1 block text-xs font-semibold">

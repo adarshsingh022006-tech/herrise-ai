@@ -5,6 +5,7 @@ import {
   calculateBusinessTwinSimulation,
   calculateEMI,
   calculateGrowthSimulation,
+  calculateLoanDecisionTwin,
 } from '../utils/financialMath.js';
 import { User } from '../models/User.js';
 import { BusinessProfile } from '../models/BusinessProfile.js';
@@ -13,6 +14,7 @@ import { SavingsGoal } from '../models/SavingsGoal.js';
 import { LoanScenario } from '../models/LoanScenario.js';
 import { GrowthScenario } from '../models/GrowthScenario.js';
 import { BusinessTwinScenario } from '../models/BusinessTwinScenario.js';
+import { CommunityGroup } from '../models/CommunityGroup.js';
 import { Mentor } from '../models/Mentor.js';
 import { MentorAvailability } from '../models/MentorAvailability.js';
 import { ConsultationBooking } from '../models/ConsultationBooking.js';
@@ -57,6 +59,7 @@ export async function runSeed() {
     LoanScenario.deleteMany({ userId: ashaId }),
     GrowthScenario.deleteMany({ userId: ashaId }),
     BusinessTwinScenario.deleteMany({ userId: ashaId }),
+    CommunityGroup.deleteMany({ userId: ashaId }),
     ConsultationBooking.deleteMany({ userId: ashaId }),
   ]);
 
@@ -92,6 +95,16 @@ export async function runSeed() {
 
   await BusinessTwinScenario.insertMany(
     data.ashaBusinessTwinScenarios.map((ts) => {
+      if (ts.scenarioType === 'loan_decision') {
+        const sim = calculateLoanDecisionTwin(ts);
+        return {
+          userId: ashaId,
+          ...ts,
+          estimatedEmi: sim.loanSummary.estimatedEmi,
+          normalMonthlyCashFlow: sim.scenarios.normal.estimatedMonthlyCashFlow,
+          worstMonthlyCashFlow: sim.scenarios.worst.estimatedMonthlyCashFlow,
+        };
+      }
       const sim = calculateBusinessTwinSimulation(ts);
       return {
         userId: ashaId,
@@ -102,6 +115,49 @@ export async function runSeed() {
       };
     })
   );
+
+  for (const grp of data.ashaCommunityGroups || []) {
+    const memberDocs = grp.members.map((m) => ({
+      name: m.name,
+      role: m.role,
+      businessType: m.businessType,
+      status: 'active',
+    }));
+    const createdGroup = await CommunityGroup.create({
+      userId: ashaId,
+      name: grp.name,
+      description: grp.description,
+      meetingFrequency: grp.meetingFrequency,
+      monthlyContributionAmount: grp.monthlyContributionAmount,
+      isDemoData: grp.isDemoData,
+      members: memberDocs,
+      contributions: [],
+      loanRequests: [],
+    });
+    const memberByKey = {};
+    grp.members.forEach((m, idx) => {
+      memberByKey[m.key] = createdGroup.members[idx];
+    });
+    createdGroup.contributions = grp.contributions.map((c) => ({
+      memberId: String(memberByKey[c.memberKey]._id),
+      memberName: memberByKey[c.memberKey].name,
+      amount: c.amount,
+      date: c.date,
+      notes: c.notes,
+    }));
+    createdGroup.loanRequests = grp.loanRequests.map((l) => ({
+      memberId: String(memberByKey[l.memberKey]._id),
+      memberName: memberByKey[l.memberKey].name,
+      amount: l.amount,
+      purpose: l.purpose,
+      interestRate: l.interestRate,
+      tenureMonths: l.tenureMonths,
+      status: l.status,
+      amountRepaid: l.amountRepaid,
+      repayments: l.repayments,
+    }));
+    await createdGroup.save();
+  }
 
   const mentorDocs = {};
   for (const m of data.mentors) {

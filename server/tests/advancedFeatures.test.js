@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { createApp } from '../src/app.js';
 import { demoStore } from '../src/services/demoStore.js';
 import { parseVoiceTranscript } from '../src/services/voiceParserService.js';
-import { calculateBusinessTwinSimulation } from '../src/utils/financialMath.js';
+import {
+  calculateBusinessTwinSimulation,
+  calculateLoanDecisionTwin,
+} from '../src/utils/financialMath.js';
 import {
   analyzeLoanDocumentText,
   maskSensitiveDetails,
@@ -231,4 +234,181 @@ test('New API endpoints enforce auth, validation, ownership, and opt-in fraud pe
   assert.equal(decodeRes.status, 200);
   const decodeJson = await decodeRes.json();
   assert.ok(decodeJson.analysis.fields.length >= 9);
+
+  // Loan decoder follow-up Q&A grounded in extracted fields
+  const askRes = await fetch(`${baseUrl}/loan-decoder/ask`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({
+      question: 'What are the late payment charges?',
+      language: 'en',
+      analysis: {
+        fields: decodeJson.analysis.fields,
+        inconsistencyFlags: decodeJson.analysis.inconsistencyFlags,
+      },
+    }),
+  });
+  assert.equal(askRes.status, 200);
+  const askJson = await askRes.json();
+  assert.ok(askJson.answer.includes('Late-Payment Charges'));
+});
+
+test('Financial Decision Twin calculates Best/Normal/Worst ₹2,00,000 loan scenarios deterministically', () => {
+  const sim = calculateLoanDecisionTwin({
+    loanAmount: 200000,
+    interestRate: 14,
+    loanDurationMonths: 24,
+    currentMonthlyIncome: 68000,
+    monthlyOperatingExpenses: 42000,
+    existingCommitments: 4000,
+    expectedIncomeImpactPercent: 12,
+    bestCaseDeltaPercent: 15,
+    worstCaseDeltaPercent: 25,
+  });
+
+  assert.equal(sim.inputs.loanAmount, 200000);
+  assert.ok(sim.loanSummary.estimatedEmi > 9500 && sim.loanSummary.estimatedEmi < 9700);
+  assert.ok(
+    sim.scenarios.best.estimatedMonthlyCashFlow > sim.scenarios.normal.estimatedMonthlyCashFlow
+  );
+  assert.ok(
+    sim.scenarios.normal.estimatedMonthlyCashFlow > sim.scenarios.worst.estimatedMonthlyCashFlow
+  );
+  assert.equal(sim.chartTimeline.length, 12);
+
+  assert.throws(() =>
+    calculateLoanDecisionTwin({
+      loanAmount: 200000,
+      interestRate: 14,
+      loanDurationMonths: 24,
+      currentMonthlyIncome: -5000,
+      monthlyOperatingExpenses: 10000,
+    })
+  );
+});
+
+test('HerRise 2.0 APIs: Loan Decision Twin + Community Savings (Samuh) + cross-user isolation', async () => {
+  const loginRes = await fetch(`${baseUrl}/auth/demo-login`, { method: 'POST' });
+  assert.equal(loginRes.status, 200);
+  const ashaCookie = extractCookie(loginRes);
+
+  // 1. Loan Decision Twin simulation + save
+  const simLoanRes = await fetch(`${baseUrl}/business-twin/simulate-loan`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({
+      loanAmount: 200000,
+      interestRate: 14,
+      loanDurationMonths: 24,
+      currentMonthlyIncome: 68000,
+      monthlyOperatingExpenses: 42000,
+      existingCommitments: 4000,
+      expectedIncomeImpactPercent: 12,
+      language: 'en',
+    }),
+  });
+  assert.equal(simLoanRes.status, 200);
+  const simLoanJson = await simLoanRes.json();
+  assert.ok(simLoanJson.simulation.scenarios.normal.estimatedEmi > 0);
+  assert.ok(simLoanJson.explanation.explanation.length > 20);
+
+  const saveDecisionRes = await fetch(`${baseUrl}/business-twin/scenarios`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({
+      scenarioType: 'loan_decision',
+      title: '₹2L Bakery Oven Loan Test',
+      loanAmount: 200000,
+      interestRate: 14,
+      loanDurationMonths: 24,
+      currentMonthlyIncome: 68000,
+      monthlyOperatingExpenses: 42000,
+      existingCommitments: 4000,
+      expectedIncomeImpactPercent: 12,
+    }),
+  });
+  assert.equal(saveDecisionRes.status, 201);
+
+  // 2. Community Savings CRUD
+  const listRes = await fetch(`${baseUrl}/community/groups`, {
+    headers: { Cookie: ashaCookie },
+  });
+  assert.equal(listRes.status, 200);
+  const listJson = await listRes.json();
+  assert.ok(listJson.groups.length >= 1);
+
+  const createGroupRes = await fetch(`${baseUrl}/community/groups`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({
+      name: 'Naya Samuh Test Group',
+      description: 'Test group',
+      meetingFrequency: 'monthly',
+      monthlyContributionAmount: 1500,
+    }),
+  });
+  assert.equal(createGroupRes.status, 201);
+  const { group } = await createGroupRes.json();
+
+  const addMemberRes = await fetch(`${baseUrl}/community/groups/${group._id}/members`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({ name: 'Kavita More', role: 'member', businessType: 'Tailoring' }),
+  });
+  assert.equal(addMemberRes.status, 201);
+  const withMember = await addMemberRes.json();
+  const memberId = withMember.group.members[0]._id;
+
+  const contribRes = await fetch(`${baseUrl}/community/groups/${group._id}/contributions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({ memberId, amount: 3000, notes: 'Initial deposit' }),
+  });
+  assert.equal(contribRes.status, 201);
+  const afterContrib = await contribRes.json();
+  assert.equal(afterContrib.group.summary.totalContributions, 3000);
+
+  const loanReqRes = await fetch(`${baseUrl}/community/groups/${group._id}/loans`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({
+      memberId,
+      amount: 2000,
+      purpose: 'Sewing machine motor',
+      interestRate: 6,
+      tenureMonths: 4,
+    }),
+  });
+  assert.equal(loanReqRes.status, 201);
+  const withLoan = await loanReqRes.json();
+  const loanId = withLoan.group.loanRequests[0]._id;
+
+  const repayRes = await fetch(`${baseUrl}/community/groups/${group._id}/loans/${loanId}/repay`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: ashaCookie },
+    body: JSON.stringify({ amount: 2000, notes: 'Full repayment' }),
+  });
+  assert.equal(repayRes.status, 200);
+  const afterRepay = await repayRes.json();
+  assert.equal(afterRepay.group.loanRequests[0].status, 'repaid');
+  assert.equal(afterRepay.group.summary.outstandingLoans, 0);
+
+  // Cross-user isolation check
+  const regSecond = await fetch(`${baseUrl}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Second Samuh User',
+      email: 'samuh.other@example.com',
+      password: 'Password123!',
+    }),
+  });
+  const secondCookie = extractCookie(regSecond);
+
+  const crossMemberRes = await fetch(`${baseUrl}/community/groups/${group._id}/members`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: secondCookie },
+    body: JSON.stringify({ name: 'Intruder', role: 'member' }),
+  });
+  assert.equal(crossMemberRes.status, 404);
 });

@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "HerRise AI",
-    "tagline": "Empowering Women Through Financial Independence"
+    "name": "HerRise AI 2.0",
+    "tagline": "Your AI-Powered Financial Intelligence & Business Growth Partner"
   },
   "nav": {
     "home": "Home",
@@ -12,30 +12,31 @@
     "login": "Login",
     "getStarted": "Get Started",
     "exploreDemo": "Explore Demo",
-    "dashboard": "Dashboard",
-    "transactions": "Income & Expenses",
-    "passport": "Financial Passport",
-    "loanSimulator": "Loan & EMI Simulator",
+    "dashboard": "Overview",
+    "transactions": "Bookkeeping",
+    "passport": "Reports",
+    "loanSimulator": "EMI Calculator",
     "stressSimulator": "Stress Simulator",
-    "growthPlanner": "Growth Planner",
-    "businessTwin": "Business Digital Twin",
-    "loanDecoder": "Loan Doc Decoder",
+    "growthPlanner": "Business Growth Planner",
+    "businessTwin": "Financial Twin",
+    "loanDecoder": "Loan Decoder",
+    "communitySavings": "Community Savings",
     "fraudShield": "Fraud & Scam Shield",
-    "aiCoach": "HerRise Guide",
-    "schemes": "Scheme Navigator",
+    "aiCoach": "AI Financial Assistant",
+    "schemes": "Government Schemes",
     "mentors": "Demo Mentors",
     "consultations": "Consultations",
     "mentorPortal": "Mentor Dashboard",
     "admin": "Admin Console",
     "userGuide": "Beginner's Guide",
-    "settings": "Profile & Settings",
+    "settings": "Settings",
     "privacy": "Privacy & Disclaimers",
     "logout": "Log Out"
   },
   "landing": {
-    "heroTitle": "Your Business. Your Money. Your Future.",
-    "heroSubtitle": "A financial education and planning workspace helping women micro-entrepreneurs in India record daily cash flow, understand borrowing costs, simulate business growth, and plan with confidence.",
-    "badge": "Educational & Planning Prototype — Not a Bank or Lender"
+    "heroTitle": "Your AI-Powered Financial Intelligence & Business Growth Partner.",
+    "heroSubtitle": "Empowering women entrepreneurs, small business owners, self-employed professionals, and community savings groups to track cash flow, simulate ₹2L+ loan decisions with Financial Twin, decode loan terms, and grow with confidence.",
+    "badge": "HerRise AI 2.0 • Bharat AI Launchpad Prototype (Educational & Planning)"
   },
   "dashboard": {
     "title": "Business Financial Overview",

@@ -5,6 +5,8 @@ import { env } from '../config/env.js';
 import { AIConversation } from '../models/AIConversation.js';
 import { BusinessProfile } from '../models/BusinessProfile.js';
 import { Transaction } from '../models/Transaction.js';
+import { LoanScenario } from '../models/LoanScenario.js';
+import { BusinessTwinScenario } from '../models/BusinessTwinScenario.js';
 import { User } from '../models/User.js';
 import { demoStore } from '../services/demoStore.js';
 import { requireAuth, setAuthCookie, signAuthToken } from '../middleware/auth.js';
@@ -71,16 +73,22 @@ router.post('/chat', requireAuth, validateBody(chatSchema), async (req, res, nex
 
     let profile = null;
     let transactions = [];
+    let loanScenarios = [];
+    let twinScenarios = [];
     if (includeFinancialContext) {
       if (isDbConnected()) {
-        [profile, transactions] = await Promise.all([
+        [profile, transactions, loanScenarios, twinScenarios] = await Promise.all([
           BusinessProfile.findOne({ userId }).lean(),
           Transaction.find({ userId }).lean(),
+          LoanScenario.find({ userId }).sort({ createdAt: -1 }).limit(3).lean(),
+          BusinessTwinScenario.find({ userId }).sort({ createdAt: -1 }).limit(3).lean(),
         ]);
       } else {
         await demoStore.ensureSeeded();
         profile = demoStore.profiles.find((p) => String(p.userId) === userId) || null;
         transactions = demoStore.transactions.filter((t) => String(t.userId) === userId);
+        loanScenarios = (demoStore.loanScenarios || []).filter((l) => String(l.userId) === userId);
+        twinScenarios = (demoStore.businessTwinScenarios || []).filter((t) => String(t.userId) === userId);
       }
     }
 
@@ -92,6 +100,8 @@ router.post('/chat', requireAuth, validateBody(chatSchema), async (req, res, nex
       aiExternalConsent: req.user.aiExternalConsent,
       summary,
       profile,
+      loanScenarios,
+      twinScenarios,
     });
 
     const userMsg = {

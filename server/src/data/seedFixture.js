@@ -205,7 +205,20 @@ export async function buildSeedDataset() {
 
   const ashaBusinessTwinScenarios = [
     {
+      title: 'Asha ₹2,00,000 Kitchen Expansion Loan Decision (Demo)',
+      scenarioType: 'loan_decision',
+      loanAmount: 200000,
+      interestRate: 13,
+      loanDurationMonths: 24,
+      currentMonthlyIncome: 48000,
+      monthlyOperatingExpenses: 32000,
+      existingCommitments: 3000,
+      expectedIncomeImpactPercent: 15,
+      provenance: 'demo',
+    },
+    {
       title: 'Asha Kitchen Equipment Twin (₹30,000 Demo)',
+      scenarioType: 'equipment_investment',
       currentMonthlyRevenue: 48000,
       variableExpenses: 22000,
       fixedExpenses: 10000,
@@ -216,6 +229,48 @@ export async function buildSeedDataset() {
       optimisticDeltaPercent: 15,
       conservativeDeltaPercent: 15,
       provenance: 'demo',
+    },
+  ];
+
+  const ashaCommunityGroups = [
+    {
+      name: 'Pragati Small Business Samuh (Demo)',
+      description:
+        'Synthetic demo Self-Help / community savings group showing pooled monthly deposits and transparent internal loan tracking.',
+      meetingFrequency: 'monthly',
+      monthlyContributionAmount: 1500,
+      isDemoData: true,
+      members: [
+        { key: 'm1', name: 'Asha Patil', role: 'lead', businessType: 'Tiffin Service' },
+        { key: 'm2', name: 'Rekha Shinde', role: 'treasurer', businessType: 'Tailoring Shop' },
+        { key: 'm3', name: 'Sunita Pawar', role: 'member', businessType: 'Beauty Parlour' },
+        { key: 'm4', name: 'Ramesh Verma', role: 'member', businessType: 'Kirana & Tea Stall' },
+      ],
+      contributions: [
+        { memberKey: 'm1', amount: 1500, date: monthsAgoDate(1, 5), notes: 'Monthly pool deposit (Sample)' },
+        { memberKey: 'm2', amount: 1500, date: monthsAgoDate(1, 5), notes: 'Monthly pool deposit (Sample)' },
+        { memberKey: 'm3', amount: 1500, date: monthsAgoDate(1, 6), notes: 'Monthly pool deposit (Sample)' },
+        { memberKey: 'm4', amount: 1500, date: monthsAgoDate(1, 6), notes: 'Monthly pool deposit (Sample)' },
+        { memberKey: 'm1', amount: 1500, date: monthsAgoDate(0, 5), notes: 'Current month deposit (Sample)' },
+        { memberKey: 'm2', amount: 1500, date: monthsAgoDate(0, 5), notes: 'Current month deposit (Sample)' },
+        { memberKey: 'm3', amount: 1500, date: monthsAgoDate(0, 6), notes: 'Current month deposit (Sample)' },
+        { memberKey: 'm4', amount: 1500, date: monthsAgoDate(0, 6), notes: 'Current month deposit (Sample)' },
+      ],
+      loanRequests: [
+        {
+          memberKey: 'm2',
+          amount: 6000,
+          purpose: 'Overlock sewing machine repair & stock (Demo)',
+          interestRate: 6,
+          tenureMonths: 6,
+          status: 'approved_demo',
+          amountRepaid: 2000,
+          repayments: [
+            { amount: 1000, date: monthsAgoDate(1, 15), notes: 'Installment 1 (Sample)' },
+            { amount: 1000, date: monthsAgoDate(0, 15), notes: 'Installment 2 (Sample)' },
+          ],
+        },
+      ],
     },
   ];
 
@@ -362,6 +417,7 @@ export async function buildSeedDataset() {
     ashaLoanScenarios,
     ashaGrowthScenarios,
     ashaBusinessTwinScenarios,
+    ashaCommunityGroups,
     mentors,
     availabilityTemplates,
     schemes,

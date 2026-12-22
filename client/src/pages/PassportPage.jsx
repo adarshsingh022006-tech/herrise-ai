@@ -63,8 +63,8 @@ export default function PassportPage() {
 
   return (
     <AppShell
-      title="Financial Passport"
-      subtitle="Your user-controlled, self-reported business cash-flow summary."
+      title="Reports & Financial Passport"
+      subtitle="User-controlled financial summaries, cash-flow consistency reports, and downloadable PDF statements."
       actions={
         <div className="no-print flex flex-wrap gap-2">
           <button

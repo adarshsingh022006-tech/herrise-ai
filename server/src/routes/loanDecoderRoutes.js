@@ -9,6 +9,7 @@ import {
   extractTextFromUploadedFile,
   SAMPLE_KFS_DOCUMENTS,
 } from '../services/loanDecoderService.js';
+import { answerLoanDocumentQuestion } from '../services/aiCoachService.js';
 
 const router = express.Router();
 
@@ -23,6 +24,29 @@ const upload = multer({
 const textAnalyzeSchema = z.object({
   text: z.string().trim().min(15, 'Please provide loan document text to analyze').max(25000),
   language: z.enum(['en', 'hi', 'mr']).optional().default('en'),
+});
+
+const askSchema = z.object({
+  question: z.string().trim().min(2, 'Please type a question about this document').max(500),
+  language: z.enum(['en', 'hi', 'mr']).optional().default('en'),
+  analysis: z.object({
+    fields: z.array(z.any()).optional().default([]),
+    inconsistencyFlags: z.array(z.string()).optional().default([]),
+  }),
+});
+
+router.post('/ask', requireAuth, validateBody(askSchema), async (req, res, next) => {
+  try {
+    const result = await answerLoanDocumentQuestion({
+      question: req.validated.question,
+      analysis: req.validated.analysis,
+      language: req.validated.language,
+      aiExternalConsent: req.user.aiExternalConsent,
+    });
+    return res.json(result);
+  } catch (err) {
+    return next(err);
+  }
 });
 
 router.get('/samples', requireAuth, (_req, res) => {

@@ -4,6 +4,7 @@ import {
   calculateBusinessTwinSimulation,
   calculateEMI,
   calculateGrowthSimulation,
+  calculateLoanDecisionTwin,
 } from '../utils/financialMath.js';
 
 function genId() {
@@ -26,6 +27,7 @@ class DemoStore {
     this.loanScenarios = [];
     this.growthScenarios = [];
     this.businessTwinScenarios = [];
+    this.communityGroups = [];
     this.fraudReports = [];
     this.aiConversations = [];
     this.mentors = [];
@@ -123,6 +125,19 @@ class DemoStore {
     });
 
     this.businessTwinScenarios = data.ashaBusinessTwinScenarios.map((ts, idx) => {
+      if (ts.scenarioType === 'loan_decision') {
+        const sim = calculateLoanDecisionTwin(ts);
+        return {
+          _id: deterministicId(`twin:asha:${idx}`),
+          userId: ashaId,
+          ...ts,
+          estimatedEmi: sim.loanSummary.estimatedEmi,
+          normalMonthlyCashFlow: sim.scenarios.normal.estimatedMonthlyCashFlow,
+          worstMonthlyCashFlow: sim.scenarios.worst.estimatedMonthlyCashFlow,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        };
+      }
       const sim = calculateBusinessTwinSimulation(ts);
       return {
         _id: deterministicId(`twin:asha:${idx}`),
@@ -131,6 +146,60 @@ class DemoStore {
         expectedMonthlyNetCashFlow: sim.scenarios.expected.projectedMonthlyNetCashFlow,
         conservativeRecovered: sim.scenarios.conservative.investmentRecovered,
         expectedBreakEvenMonths: sim.scenarios.expected.estimatedBreakEvenMonths,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+    });
+
+    this.communityGroups = (data.ashaCommunityGroups || []).map((grp, idx) => {
+      const memberMap = {};
+      const members = grp.members.map((m, mIdx) => {
+        const mId = deterministicId(`samuh:${idx}:member:${mIdx}`);
+        memberMap[m.key] = { _id: mId, name: m.name };
+        return {
+          _id: mId,
+          name: m.name,
+          role: m.role,
+          businessType: m.businessType,
+          status: 'active',
+          joinedAt: new Date(),
+        };
+      });
+      const contributions = grp.contributions.map((c, cIdx) => ({
+        _id: deterministicId(`samuh:${idx}:contrib:${cIdx}`),
+        memberId: memberMap[c.memberKey]?._id || '',
+        memberName: memberMap[c.memberKey]?.name || 'Member',
+        amount: c.amount,
+        date: c.date,
+        notes: c.notes,
+      }));
+      const loanRequests = grp.loanRequests.map((l, lIdx) => ({
+        _id: deterministicId(`samuh:${idx}:loan:${lIdx}`),
+        memberId: memberMap[l.memberKey]?._id || '',
+        memberName: memberMap[l.memberKey]?.name || 'Member',
+        amount: l.amount,
+        purpose: l.purpose,
+        interestRate: l.interestRate,
+        tenureMonths: l.tenureMonths,
+        status: l.status,
+        amountRepaid: l.amountRepaid,
+        requestedAt: new Date(),
+        repayments: l.repayments.map((r, rIdx) => ({
+          _id: deterministicId(`samuh:${idx}:repay:${rIdx}`),
+          ...r,
+        })),
+      }));
+      return {
+        _id: deterministicId(`samuh:${idx}`),
+        userId: ashaId,
+        name: grp.name,
+        description: grp.description,
+        meetingFrequency: grp.meetingFrequency,
+        monthlyContributionAmount: grp.monthlyContributionAmount,
+        isDemoData: grp.isDemoData,
+        members,
+        contributions,
+        loanRequests,
         createdAt: new Date(),
         updatedAt: new Date(),
       };

@@ -19,6 +19,7 @@ import voiceRoutes from './routes/voiceRoutes.js';
 import businessTwinRoutes from './routes/businessTwinRoutes.js';
 import loanDecoderRoutes from './routes/loanDecoderRoutes.js';
 import fraudShieldRoutes from './routes/fraudShieldRoutes.js';
+import communityRoutes from './routes/communityRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -89,6 +90,7 @@ export function createApp() {
   app.use('/api/business-twin', aiLimiter, businessTwinRoutes);
   app.use('/api/loan-decoder', aiLimiter, loanDecoderRoutes);
   app.use('/api/fraud-shield', aiLimiter, fraudShieldRoutes);
+  app.use('/api/community', communityRoutes);
   app.use('/api', schemeRoutes);
   app.use('/api', mentorRoutes);
   app.use('/api', adminRoutes);
