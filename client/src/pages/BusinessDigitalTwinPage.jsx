@@ -44,6 +44,8 @@ const LOAN_DECISION_PRESET = {
   expectedIncomeImpactPercent: 15,
   bestCaseDeltaPercent: 15,
   worstCaseDeltaPercent: 20,
+  leanMonthDropPercent: 25,
+  leanMonthsCount: 3,
 };
 
 const EQUIPMENT_PRESET = {
@@ -367,6 +369,17 @@ export default function BusinessDigitalTwinPage() {
               suffix="%"
             />
 
+            <EMIInputSlider
+              id="ldt-lean"
+              label="Seasonal Off-Season Drop (%)"
+              value={loanForm.leanMonthDropPercent}
+              onChange={(val) => setLoanForm((p) => ({ ...p, leanMonthDropPercent: val }))}
+              min={0}
+              max={60}
+              step={5}
+              suffix="%"
+            />
+
             <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 dark:border-slate-800">
               <div>
                 <label className="mb-1 block text-xs font-semibold">Best-Case (+%)</label>
@@ -605,6 +618,50 @@ export default function BusinessDigitalTwinPage() {
                   </ResponsiveContainer>
                 </div>
               </ChartCard>
+
+              {simulation.seasonalResilience && (
+                <div className="card-surface p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        Seasonal Off-Season Survival Check ({simulation.seasonalResilience.leanMonthsCount} Slow Months @ -{simulation.seasonalResilience.leanMonthDropPercent}% Sales)
+                      </h3>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        Checks if your business can cover EMI during monsoon or festival slowdowns without running negative.
+                      </p>
+                    </div>
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        simulation.seasonalResilience.leanMonthlyCashFlow < 0
+                          ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                          : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      }`}
+                    >
+                      Lean-Month Cash Flow: {formatINR(simulation.seasonalResilience.leanMonthlyCashFlow)}/mo
+                    </span>
+                  </div>
+                  <div className="mt-3 grid gap-3 text-xs sm:grid-cols-3">
+                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900/60">
+                      <p className="text-slate-500">Lean-Month Income</p>
+                      <p className="mt-1 font-bold text-slate-900 dark:text-white">
+                        {formatINR(simulation.seasonalResilience.leanMonthlyIncome)}/mo
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900/60">
+                      <p className="text-slate-500">Shortfall per Slow Month</p>
+                      <p className="mt-1 font-bold text-rose-600 dark:text-rose-400">
+                        {formatINR(simulation.seasonalResilience.shortfallPerLeanMonth)}/mo
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-blue-50/70 p-3 dark:bg-blue-950/40">
+                      <p className="text-blue-700 dark:text-blue-300">Suggested Emergency Buffer</p>
+                      <p className="mt-1 font-extrabold text-blue-900 dark:text-blue-100">
+                        {formatINR(simulation.seasonalResilience.recommendedEmergencyBuffer)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </>
           )}
 

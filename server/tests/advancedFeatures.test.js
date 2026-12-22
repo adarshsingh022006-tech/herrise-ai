@@ -275,6 +275,9 @@ test('Financial Decision Twin calculates Best/Normal/Worst ₹2,00,000 loan scen
     sim.scenarios.normal.estimatedMonthlyCashFlow > sim.scenarios.worst.estimatedMonthlyCashFlow
   );
   assert.equal(sim.chartTimeline.length, 12);
+  assert.ok(sim.seasonalResilience);
+  assert.equal(sim.seasonalResilience.leanMonthsCount, 3);
+  assert.ok(sim.seasonalResilience.recommendedEmergencyBuffer >= sim.loanSummary.estimatedEmi);
 
   assert.throws(() =>
     calculateLoanDecisionTwin({

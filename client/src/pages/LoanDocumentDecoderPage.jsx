@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { api, getErrorMessage } from '../api/client';
 import { AppShell } from '../components/AppShell';
+import { AudioExplainButton } from '../components/AudioExplainButton';
 import { DisclaimerBanner } from '../components/DisclaimerBanner';
 import { useToast } from '../components/ToastProvider';
 import { calculateEMILocal } from '../utils/financialClient';
@@ -168,6 +169,23 @@ export default function LoanDocumentDecoderPage() {
       actions={
         result && (
           <div className="flex flex-wrap gap-2">
+            <AudioExplainButton
+              language={decoderLang}
+              label="Listen Summary"
+              text={
+                analysis
+                  ? `Vyapaar AI Loan Document Summary. ${analysis.fields
+                      .filter((f) => f.found)
+                      .slice(0, 5)
+                      .map((f) => `${f.label}: ${f.displayValue}`)
+                      .join('. ')}. ${
+                      analysis.inconsistencyFlags?.length
+                        ? `Review alerts: ${analysis.inconsistencyFlags.join('. ')}`
+                        : 'Please verify all clauses against the original document before signing.'
+                    }`
+                  : ''
+              }
+            />
             <button
               type="button"
               onClick={() =>

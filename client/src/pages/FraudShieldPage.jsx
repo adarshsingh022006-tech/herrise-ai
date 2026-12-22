@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { api, getErrorMessage } from '../api/client';
 import { AppShell } from '../components/AppShell';
+import { AudioExplainButton } from '../components/AudioExplainButton';
 import { DisclaimerBanner } from '../components/DisclaimerBanner';
 import { useToast } from '../components/ToastProvider';
 
@@ -228,6 +229,17 @@ export default function FraudShieldPage() {
                     </p>
                     <h3 className="text-lg font-extrabold">{analysis.riskCategory}</h3>
                   </div>
+                </div>
+                <div className="mt-3">
+                  <AudioExplainButton
+                    language={i18n.language === 'hi' || i18n.language === 'mr' ? i18n.language : 'en'}
+                    label="Listen Alert Summary"
+                    text={`${analysis.riskCategory}. ${analysis.educationalExplanation} ${
+                      analysis.triggeredWarnings?.length
+                        ? `Detected signals: ${analysis.triggeredWarnings.map((w) => w.title).join(', ')}.`
+                        : ''
+                    }`}
+                  />
                 </div>
                 <p className="mt-2 text-xs leading-relaxed">{analysis.educationalExplanation}</p>
                 <p className="mt-2 text-[11px] font-semibold opacity-80">

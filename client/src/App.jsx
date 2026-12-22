@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from './context/ThemeContext';
@@ -5,31 +6,48 @@ import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './components/ToastProvider';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { RoleProtectedRoute } from './components/RoleProtectedRoute';
+import { BrandLogo } from './components/BrandLogo';
+import { LoadingSkeleton } from './components/LoadingSkeleton';
 
 import LandingPage from './pages/LandingPage';
-import AuthPage from './pages/AuthPage';
-import OnboardingPage from './pages/OnboardingPage';
-import DashboardPage from './pages/DashboardPage';
-import TransactionsPage from './pages/TransactionsPage';
-import PassportPage from './pages/PassportPage';
-import LoanSimulatorPage from './pages/LoanSimulatorPage';
-import StressSimulatorPage from './pages/StressSimulatorPage';
-import GrowthPlannerPage from './pages/GrowthPlannerPage';
-import CoachPage from './pages/CoachPage';
-import SchemesPage from './pages/SchemesPage';
-import MentorsPage from './pages/MentorsPage';
-import ConsultationsPage from './pages/ConsultationsPage';
-import MentorDashboardPage from './pages/MentorDashboardPage';
-import SettingsPage from './pages/SettingsPage';
-import AdminPage from './pages/AdminPage';
-import PrivacyPage from './pages/PrivacyPage';
-import UserGuidePage from './pages/UserGuidePage';
-import BusinessDigitalTwinPage from './pages/BusinessDigitalTwinPage';
-import LoanDocumentDecoderPage from './pages/LoanDocumentDecoderPage';
-import FraudShieldPage from './pages/FraudShieldPage';
-import CommunitySavingsPage from './pages/CommunitySavingsPage';
+
+const AuthPage = lazy(() => import('./pages/AuthPage'));
+const OnboardingPage = lazy(() => import('./pages/OnboardingPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const TransactionsPage = lazy(() => import('./pages/TransactionsPage'));
+const PassportPage = lazy(() => import('./pages/PassportPage'));
+const LoanSimulatorPage = lazy(() => import('./pages/LoanSimulatorPage'));
+const StressSimulatorPage = lazy(() => import('./pages/StressSimulatorPage'));
+const GrowthPlannerPage = lazy(() => import('./pages/GrowthPlannerPage'));
+const CoachPage = lazy(() => import('./pages/CoachPage'));
+const SchemesPage = lazy(() => import('./pages/SchemesPage'));
+const MentorsPage = lazy(() => import('./pages/MentorsPage'));
+const ConsultationsPage = lazy(() => import('./pages/ConsultationsPage'));
+const MentorDashboardPage = lazy(() => import('./pages/MentorDashboardPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const UserGuidePage = lazy(() => import('./pages/UserGuidePage'));
+const BusinessDigitalTwinPage = lazy(() => import('./pages/BusinessDigitalTwinPage'));
+const LoanDocumentDecoderPage = lazy(() => import('./pages/LoanDocumentDecoderPage'));
+const FraudShieldPage = lazy(() => import('./pages/FraudShieldPage'));
+const CommunitySavingsPage = lazy(() => import('./pages/CommunitySavingsPage'));
 
 const queryClient = new QueryClient();
+
+function PageFallback() {
+  return (
+    <div className="mx-auto max-w-6xl space-y-6 p-6">
+      <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-[#0f1522]">
+        <BrandLogo showTagline />
+        <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+          Loading module...
+        </span>
+      </div>
+      <LoadingSkeleton rows={3} />
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -38,7 +56,8 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <BrowserRouter>
-              <Routes>
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/login" element={<AuthPage mode="login" />} />
                 <Route path="/register" element={<AuthPage mode="register" />} />
@@ -186,7 +205,8 @@ export default function App() {
                 />
 
                 <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
+                </Routes>
+              </Suspense>
             </BrowserRouter>
           </AuthProvider>
         </ToastProvider>

@@ -655,6 +655,8 @@ export function calculateLoanDecisionTwin({
   expectedIncomeImpactPercent = 10,
   bestCaseDeltaPercent = 15,
   worstCaseDeltaPercent = 20,
+  leanMonthDropPercent = 25,
+  leanMonthsCount = 3,
 }) {
   const P = Number(loanAmount);
   const rate = Number(interestRate);
@@ -743,6 +745,15 @@ export function calculateLoanDecisionTwin({
     worstCashFlow: worstCase.series[idx].cumulativeCashFlow,
   }));
 
+  const leanDrop = Math.max(0, Math.min(70, Number(leanMonthDropPercent ?? 25)));
+  const leanMonths = Math.max(0, Math.min(6, Math.trunc(Number(leanMonthsCount ?? 3))));
+  const leanMonthlyIncome = Math.max(0, income * (1 - leanDrop / 100));
+  const leanMonthlyCashFlow = leanMonthlyIncome - opEx - existing - estimatedEmi;
+  const shortfallPerLeanMonth = leanMonthlyCashFlow < 0 ? Math.abs(leanMonthlyCashFlow) : 0;
+  const recommendedEmergencyBuffer = roundDisplay(
+    shortfallPerLeanMonth * leanMonths + estimatedEmi
+  );
+
   return {
     inputs: {
       loanAmount: roundDisplay(P),
@@ -754,6 +765,8 @@ export function calculateLoanDecisionTwin({
       expectedIncomeImpactPercent: round2(baseImpact),
       bestCaseDeltaPercent: round2(bestDelta),
       worstCaseDeltaPercent: round2(worstDelta),
+      leanMonthDropPercent: round2(leanDrop),
+      leanMonthsCount: leanMonths,
     },
     loanSummary: {
       estimatedEmi,
@@ -761,6 +774,14 @@ export function calculateLoanDecisionTwin({
       totalInterest: emiResult.totalInterest,
       baselineSurplusBeforeNewEmi: roundDisplay(baselineSurplusBeforeNewEmi),
       interestModel: emiResult.interestModel,
+    },
+    seasonalResilience: {
+      leanMonthDropPercent: round2(leanDrop),
+      leanMonthsCount: leanMonths,
+      leanMonthlyIncome: roundDisplay(leanMonthlyIncome),
+      leanMonthlyCashFlow: roundDisplay(leanMonthlyCashFlow),
+      shortfallPerLeanMonth: roundDisplay(shortfallPerLeanMonth),
+      recommendedEmergencyBuffer,
     },
     scenarios: {
       best: bestCase,

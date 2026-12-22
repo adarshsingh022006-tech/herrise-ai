@@ -35,6 +35,11 @@ const SAMPLE_UTTERANCES = [
     label: 'English Sample (Ambiguous Test)',
     text: 'Kal I sold tiffins for 1200 rupees and bought 500 or 600 rupees vegetables.',
   },
+  {
+    lang: 'hi',
+    label: 'UPI / WhatsApp Sale Example',
+    text: 'Aaj 1800 rupaye GPay UPI se sale aaya aur 650 rupaye ka stock kharida.',
+  },
 ];
 
 export function VoiceBookkeepingPanel({ onTransactionsSaved, compact = false }) {

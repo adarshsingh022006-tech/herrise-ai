@@ -45,6 +45,8 @@ const loanDecisionSchema = z.object({
   expectedIncomeImpactPercent: z.coerce.number().min(-80).max(200).optional().default(10),
   bestCaseDeltaPercent: z.coerce.number().min(0).max(100).optional().default(15),
   worstCaseDeltaPercent: z.coerce.number().min(0).max(80).optional().default(20),
+  leanMonthDropPercent: z.coerce.number().min(0).max(70).optional().default(25),
+  leanMonthsCount: z.coerce.number().int().min(0).max(6).optional().default(3),
   language: z.enum(LANG_ENUM).optional().default('en'),
   includeAiExplanation: z.boolean().optional().default(true),
 });
