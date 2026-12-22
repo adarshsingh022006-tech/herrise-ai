@@ -3,7 +3,7 @@
 **हर व्यवसाय की डिजिटल शक्ति।**  
 A simple, AI-powered business & financial planning web app for Indian shopkeepers, MSMEs, small business owners, women entrepreneurs, and startups.
 
-**Live App:** https://vyapaar-ai.vercel.app *(Click **Explore Demo** to try immediately — no signup needed!)*
+**Live App:** https://vyapaar-ai-bharat.vercel.app *(Click **Explore Demo** to try immediately — no signup needed!)*
 
 ---
 
