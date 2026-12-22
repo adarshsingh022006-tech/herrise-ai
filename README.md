@@ -29,7 +29,7 @@ Vyapaar AI helps Indian small and growing businesses understand their daily cash
 
 - **Frontend:** React.js, Vite, Tailwind CSS, Recharts, i18next (8 Indian languages)
 - **Backend:** Node.js, Express.js, JWT `httpOnly` Cookies, Zod
-- **Database:** MongoDB (Mongoose) with graceful `demoStore` non-persistent preview fallback
+- **Database:** MongoDB (Mongoose) with in-memory demo fallback
 - **AI Integration:** Google Gemini API (optional, consent-gated) with deterministic fallback
 - **Deployment:** Vercel
 

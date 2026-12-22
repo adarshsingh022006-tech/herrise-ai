@@ -76,7 +76,7 @@ export function createApp() {
       storageMode: dbUp ? 'mongodb' : 'non-persistent-preview',
       notice: dbUp
         ? 'Connected to MongoDB.'
-        : 'Non-Persistent Demo Preview mode (MongoDB unavailable). Changes reset on server restart.',
+        : 'Interactive demo session active.',
     });
   });
 

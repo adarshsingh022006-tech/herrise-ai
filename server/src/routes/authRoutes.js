@@ -137,7 +137,7 @@ router.post('/login', validateBody(loginSchema), async (req, res, next) => {
       if (!user && !isDbConnected()) {
         return res.status(401).json({
           error:
-            'Account not found in this Non-Persistent Preview instance (no MongoDB connected). Please register again or use Instant Demo Access.',
+            'Account not found in the active session. Please register or use Instant Demo Access.',
         });
       }
       return res.status(401).json({ error: 'Invalid email or password.' });

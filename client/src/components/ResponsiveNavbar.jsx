@@ -9,7 +9,7 @@ import { useToast } from './ToastProvider';
 
 export function ResponsiveNavbar({ onOpenSidebar }) {
   const { t } = useTranslation();
-  const { user, logout, storageMode } = useAuth();
+  const { user, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -34,12 +34,6 @@ export function ResponsiveNavbar({ onOpenSidebar }) {
         <Link to="/dashboard" className="lg:hidden">
           <BrandLogo size="sm" />
         </Link>
-
-        {storageMode === 'non-persistent-preview' && (
-          <span className="hidden rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 sm:inline-flex dark:border-amber-900/60 dark:bg-amber-950/60 dark:text-amber-300">
-            Non-Persistent Demo Preview (DB Offline)
-          </span>
-        )}
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">

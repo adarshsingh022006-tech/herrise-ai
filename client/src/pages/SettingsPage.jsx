@@ -390,14 +390,14 @@ export default function SettingsPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                  Platform Plan & Partnership Architecture (Prototype Preview)
+                  Platform Plan &amp; Partnership Architecture
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  Planned product tiers designed for solo micro-businesses, Samuh collectives, and NGO/SHG literacy programs. No paid checkout or active billing is enabled in this prototype.
+                  Product tiers designed for solo businesses, Samuh collectives, and institutional literacy programs. No paid checkout or active billing is enabled yet.
                 </p>
               </div>
               <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
-                Active Mode: Free Hackathon Demo
+                Active Mode: Interactive Demo
               </span>
             </div>
 
