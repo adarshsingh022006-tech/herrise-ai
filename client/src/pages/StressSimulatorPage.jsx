@@ -74,7 +74,7 @@ export default function StressSimulatorPage() {
     >
       <DisclaimerBanner
         className="mb-6"
-        message="Educational stress test only. HerRise AI does not prescribe a universal safe borrowing percentage, evaluate lender eligibility, or recommend taking on debt."
+        message="Educational stress test only. Vyapaar AI does not prescribe a universal safe borrowing percentage, evaluate lender eligibility, or recommend taking on debt."
       />
 
       <div className="grid gap-6 lg:grid-cols-12">

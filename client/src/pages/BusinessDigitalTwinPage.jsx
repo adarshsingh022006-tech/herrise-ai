@@ -232,7 +232,7 @@ export default function BusinessDigitalTwinPage() {
     >
       <DisclaimerBanner
         className="mb-6"
-        message="All outputs are estimates based strictly on user-provided assumptions. HerRise AI does not guarantee business success, loan approval, or repayment capacity."
+        message="All outputs are estimates based strictly on user-provided assumptions. Vyapaar AI does not guarantee business success, loan approval, or repayment capacity."
       />
 
       {/* Mode Switcher */}

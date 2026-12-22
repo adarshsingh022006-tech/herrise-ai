@@ -203,7 +203,7 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2 text-emerald-950 dark:text-emerald-100">
           <BookOpen className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>
-            <strong>New to HerRise AI 2.0?</strong> Take the 1-minute interactive tour or open the Beginner&apos;s Guide.
+            <strong>New to Vyapaar AI?</strong> Take the 1-minute interactive tour or open the Beginner&apos;s Guide.
           </span>
         </div>
         <div className="flex flex-wrap gap-2">

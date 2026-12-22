@@ -193,7 +193,7 @@ export default function LoanDocumentDecoderPage() {
       <DisclaimerBanner
         variant="warning"
         className="mb-6"
-        message="AI-generated educational explanation. Verify all details against the original lender document. HerRise AI does not submit loan applications, make approval decisions, or claim lender partnerships."
+        message="AI-generated educational explanation. Verify all details against the original lender document. Vyapaar AI does not submit loan applications, make approval decisions, or claim lender partnerships."
       />
 
       {/* Upload & Sample Section */}

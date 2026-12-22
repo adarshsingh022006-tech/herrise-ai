@@ -44,7 +44,7 @@ export async function buildSeedDataset() {
     },
     {
       key: 'admin',
-      name: 'HerRise Demo Admin',
+      name: 'Vyapaar AI Demo Admin',
       email: 'admin@herrise.demo',
       passwordHash,
       role: 'admin',
@@ -341,7 +341,7 @@ export async function buildSeedDataset() {
       intendedBeneficiaries: 'Micro and small enterprise owners seeking formal MSME registration info (Demo summary)',
       purpose: 'Helps entrepreneurs learn why official MSME registration exists and where to read official government steps without paying third-party middlemen.',
       officialReferenceUrl: 'https://udyamregistration.gov.in/',
-      requiredDocumentsNote: 'Verify current official requirements directly on udyamregistration.gov.in; HerRise AI does not collect Aadhaar/PAN.',
+      requiredDocumentsNote: 'Verify current official requirements directly on udyamregistration.gov.in; Vyapaar AI does not collect Aadhaar/PAN.',
       howToVerify: 'Open udyamregistration.gov.in directly in your browser and confirm domain ends in .gov.in.',
       isDemoSample: true,
       lastUpdatedLabel: '2026-11-25 (Demo Sample)',

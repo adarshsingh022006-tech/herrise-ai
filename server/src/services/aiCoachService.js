@@ -121,7 +121,7 @@ function generateDeterministicEducationalReply({
     body = `Using Your Self-Reported Financial Passport & Bookkeeping:\n\n• Why Keep Daily Records: Consistent entries show your true monthly surplus, seasonal dips, and top expense categories.\n• Your Context: ${recordNote}.\n• What the Financial Passport Is: It is a clean, user-controlled PDF summary of your own recorded entries—helpful for personal review or preparing questions for a mentor. It is NOT an official credit score, bank statement, or loan approval.`;
   } else if (q.includes('scheme') || q.includes('government') || q.includes('mentor') || q.includes('योजना')) {
     topic = 'schemes';
-    body = `Navigating Schemes & Preparing for Mentors:\n\n• Verify Official Sources Only: Always confirm scheme rules, eligibility, and documents on official .gov.in portals (such as myscheme.gov.in) rather than relying on third-party messages.\n• Preparing for a Mentor Session: Bring your latest Financial Passport summary, top 2 expense categories, and 1 specific question (e.g., pricing or buffer planning).\n• Note: Scheme cards and mentor sessions in HerRise AI are educational demo tools.`;
+    body = `Navigating Schemes & Preparing for Mentors:\n\n• Verify Official Sources Only: Always confirm scheme rules, eligibility, and documents on official .gov.in portals (such as myscheme.gov.in) rather than relying on third-party messages.\n• Preparing for a Mentor Session: Bring your latest Financial Passport summary, top 2 expense categories, and 1 specific question (e.g., pricing or buffer planning).\n• Note: Scheme cards and mentor sessions in Vyapaar AI are educational demo tools.`;
   } else {
     topic = 'budgeting';
     if (language === 'hi') {
@@ -153,7 +153,7 @@ export async function generateCoachResponse({
   if (env.geminiApiKey && aiExternalConsent) {
     try {
       const systemContext = [
-        'You are HerRise AI Financial Assistant, an educational financial intelligence partner for small business owners, women entrepreneurs, and self-employed individuals in India.',
+        'You are Vyapaar AI Financial Assistant (हर व्यवसाय की डिजिटल शक्ति।), an educational business and financial intelligence partner for Indian MSMEs, shopkeepers, small business owners, women entrepreneurs, and startups.',
         `Respond clearly in ${LANGUAGE_NAMES[language] || 'simple, warm English'}.`,
         'Rules:',
         '- Provide educational guidance only; explicitly state you do not give regulated financial, credit, tax, or legal advice.',

@@ -71,7 +71,7 @@ export function createApp() {
     const dbUp = isDbConnected();
     res.json({
       status: 'ok',
-      service: 'HerRise AI API',
+      service: 'Vyapaar AI API',
       dbConnected: dbUp,
       storageMode: dbUp ? 'mongodb' : 'non-persistent-preview',
       notice: dbUp

@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BrandLogo } from './BrandLogo';
 import {
   Activity,
   BookOpen,
@@ -111,18 +112,8 @@ export function Sidebar({ open, onClose }) {
     <>
       {/* Desktop Sidebar */}
       <aside className="no-print hidden w-64 shrink-0 flex-col border-r border-slate-200/90 bg-white dark:border-slate-800 dark:bg-[#0f1522] lg:flex">
-        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200/90 px-5 dark:border-slate-800">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 font-extrabold text-white shadow-sm">
-            HR
-          </div>
-          <div>
-            <div className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
-              HerRise AI 2.0
-            </div>
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Financial Intelligence
-            </div>
-          </div>
+        <div className="flex h-16 items-center border-b border-slate-200/90 px-4 dark:border-slate-800">
+          <BrandLogo showTagline />
         </div>
         {linkList}
       </aside>
@@ -136,10 +127,8 @@ export function Sidebar({ open, onClose }) {
             aria-hidden="true"
           />
           <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl dark:bg-[#0f1522]">
-            <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
-              <span className="text-base font-extrabold text-slate-900 dark:text-white">
-                HerRise AI 2.0
-              </span>
+            <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
+              <BrandLogo showTagline />
               <button
                 type="button"
                 onClick={onClose}

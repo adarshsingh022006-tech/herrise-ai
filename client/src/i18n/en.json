@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "HerRise AI 2.0",
-    "tagline": "Your AI-Powered Financial Intelligence & Business Growth Partner"
+    "name": "Vyapaar AI",
+    "tagline": "हर व्यवसाय की डिजिटल शक्ति। • AI-Powered Business & Financial Intelligence Platform"
   },
   "nav": {
     "home": "Home",
@@ -34,9 +34,9 @@
     "logout": "Log Out"
   },
   "landing": {
-    "heroTitle": "Your AI-Powered Financial Intelligence & Business Growth Partner.",
-    "heroSubtitle": "Empowering women entrepreneurs, small business owners, self-employed professionals, and community savings groups to track cash flow, simulate ₹2L+ loan decisions with Financial Twin, decode loan terms, and grow with confidence.",
-    "badge": "HerRise AI 2.0 • Bharat AI Launchpad Prototype (Educational & Planning)"
+    "heroTitle": "AI-Powered Business & Financial Intelligence Platform.",
+    "heroSubtitle": "हर व्यवसाय की डिजिटल शक्ति। Empowering Indian MSMEs, shopkeepers, small business owners, women entrepreneurs, and startups to track cash flow, simulate ₹2L+ loan decisions with Financial Twin, decode loan terms, and grow with confidence.",
+    "badge": "Vyapaar AI • Flagship Financial Decision Twin & MSME Intelligence"
   },
   "dashboard": {
     "title": "Business Financial Overview",
@@ -84,7 +84,7 @@
     "disclaimer": "Illustration only. Actual borrowing terms, fees, eligibility, lender disclosures, and approval may differ."
   },
   "disclaimers": {
-    "general": "HerRise AI is a financial education and planning prototype — not a bank, lender, credit bureau, or regulated investment adviser.",
+    "general": "Vyapaar AI is a financial education and business intelligence prototype — not a bank, lender, credit bureau, or regulated investment adviser.",
     "passport": "This is a self-reported business planning report, not an official credit score, bank statement, verification certificate, or loan approval.",
     "nonPersistent": "Non-Persistent Demo Preview — MongoDB is offline. Changes stay in memory until server restart."
   },

@@ -55,7 +55,7 @@ export default function SchemesPage() {
       <DisclaimerBanner
         variant="warning"
         className="mb-6"
-        message="Demo — verify with official government portal. HerRise AI has no government affiliation and never promises eligibility, subsidies, or loan approval."
+        message="Demo — verify with official government portal. Vyapaar AI has no government affiliation and never promises eligibility, subsidies, or loan approval."
       />
 
       {/* Search & Category Filter */}

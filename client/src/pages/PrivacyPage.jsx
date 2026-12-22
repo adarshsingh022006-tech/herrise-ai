@@ -14,7 +14,7 @@ function PrivacyBody() {
           </h2>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          HerRise AI is a financial education and business planning prototype built to help women micro-entrepreneurs practice bookkeeping, explore cash-flow scenarios, and understand borrowing terms. It is <strong>not</strong> a bank, lender, NBFC, credit bureau, payment gateway, or regulated investment adviser.
+          Vyapaar AI is a financial education and business intelligence prototype built to help Indian MSMEs, shopkeepers, small business owners, women entrepreneurs, and startups practice bookkeeping, explore cash-flow scenarios, and understand borrowing terms. It is <strong>not</strong> a bank, lender, NBFC, credit bureau, payment gateway, or regulated investment adviser.
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
           <li>
@@ -47,7 +47,7 @@ function PrivacyBody() {
             Each entrepreneur can only read, edit, and delete their own financial records.
           </li>
           <li>
-            External AI processing (when configured) requires your explicit consent toggle and can be switched off anytime in Profile & Settings or HerRise Guide.
+            External AI processing (when configured) requires your explicit consent toggle and can be switched off anytime in Settings or AI Financial Assistant.
           </li>
           <li>
             You can delete all your recorded transactions, simulations, passports, chats, and bookings at any time from Profile & Settings.
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
     return (
       <AppShell
         title="Privacy & Educational Disclaimer"
-        subtitle="How HerRise AI protects your data and explains prototype boundaries."
+        subtitle="How Vyapaar AI protects your data and explains prototype boundaries."
       >
         <PrivacyBody />
       </AppShell>

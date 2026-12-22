@@ -48,7 +48,7 @@ const WARNING_RULES = [
       /\b(?:bit\.ly|tinyurl\.com|cutt\.ly)\/\S+/i,
       /https?:\/\/[^\s]*(?:kyc-update|instant-mudra|loan-verify|upi-claim)[^\s]*/i,
     ],
-    why: 'Shortened URLs hide the real destination website. Official Indian government portals end in .gov.in or .nic.in. (HerRise AI never visits or fetches pasted links.)',
+    why: 'Shortened URLs hide the real destination website. Official Indian government portals end in .gov.in or .nic.in. (Vyapaar AI never visits or fetches pasted links.)',
   },
   {
     id: 'impersonation',

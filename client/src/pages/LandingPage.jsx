@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from '../components/BrandLogo';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useToast } from '../components/ToastProvider';
@@ -25,20 +26,20 @@ import { getErrorMessage } from '../api/client';
 
 const FAQS = [
   {
-    q: 'Who is HerRise AI 2.0 built for?',
-    a: 'Originally born to empower women micro-entrepreneurs, HerRise AI 2.0 now serves women founders, small business owners, self-employed individuals, first-time entrepreneurs, and community savings groups (Samuh) across India.',
+    q: 'Who is Vyapaar AI built for?',
+    a: 'Vyapaar AI is built for Indian MSMEs, shopkeepers, small business owners, women entrepreneurs, startups, and community savings groups (Samuh) looking for simple cash-flow clarity and loan planning.',
   },
   {
     q: 'What makes the Financial Decision Twin the flagship feature?',
-    a: 'Before taking a ₹2,00,000 loan or buying equipment, you can test Best-case, Normal-case, and Worst-case scenarios using your own revenue, operating costs, and existing commitments—seeing estimated EMI and cash-flow resilience instantly.',
+    a: 'Before taking a ₹2,00,000 business loan or buying new equipment, you can test Best-case, Normal-case, and Worst-case scenarios using your revenue, operating expenses, and commitments—seeing estimated EMI and cash-flow resilience instantly.',
   },
   {
-    q: 'Is HerRise AI a bank, lender, or credit bureau?',
-    a: 'No. HerRise AI is a financial education and business planning prototype. It never issues loans, executes real-money transfers, calculates official credit scores, or asks for Aadhaar, PAN, or bank passwords.',
+    q: 'Is Vyapaar AI a bank, lender, or credit bureau?',
+    a: 'No. Vyapaar AI is a financial education and business intelligence prototype. It never issues loans, executes real-money transfers, calculates official credit scores, or asks for Aadhaar, PAN, or bank passwords.',
   },
   {
     q: 'How does Community Savings (Samuh) work?',
-    a: 'It provides digital record-keeping for self-help and small business savings groups—tracking members, pooled contributions, internal loan requests, and repayments transparently in demo mode without real-money transfers.',
+    a: 'It provides digital record-keeping for Indian self-help and small business savings groups—tracking members, pooled contributions, internal loan requests, and repayments transparently in demo mode without real-money transfers.',
   },
 ];
 
@@ -55,7 +56,7 @@ export default function LandingPage() {
     setDemoLoading(true);
     try {
       await demoLogin('entrepreneur');
-      showToast('Entered HerRise AI 2.0 Demo Mode as Asha Patil (Fictional Small Business).');
+      showToast('Entered Vyapaar AI Demo Mode as Asha Patil (Fictional MSME Business).');
       navigate('/dashboard');
     } catch (err) {
       showToast(getErrorMessage(err), 'error');
@@ -74,16 +75,8 @@ export default function LandingPage() {
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#0b0f17]/90">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 font-extrabold text-white shadow-sm">
-              HR
-            </div>
-            <div>
-              <span className="text-base font-extrabold tracking-tight">HerRise AI 2.0</span>
-              <span className="hidden text-[11px] text-slate-500 sm:block dark:text-slate-400">
-                Financial Intelligence &amp; Growth Partner
-              </span>
-            </div>
+          <Link to="/" className="flex items-center">
+            <BrandLogo showTagline />
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex dark:text-slate-300">
@@ -178,7 +171,7 @@ export default function LandingPage() {
               </Link>
             </div>
             <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-              Built for women founders, small businesses, micro-enterprises &amp; Samuh groups • 8 Indian languages
+              Built for Indian MSMEs, shopkeepers, small business owners, women entrepreneurs &amp; startups • 8 Indian languages
             </p>
           </div>
 
@@ -255,10 +248,10 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
-              HerRise AI 2.0 Core Ecosystem
+              Vyapaar AI Core Ecosystem
             </span>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              Seven connected modules for small business clarity
+              Seven connected modules for Indian business clarity
             </h2>
           </div>
 
@@ -318,13 +311,13 @@ export default function LandingPage() {
           <div className="card-surface p-6 sm:p-8">
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Inclusive Empowerment
+              Built for Bharat&apos;s MSMEs
             </span>
             <h3 className="mt-3 text-xl font-extrabold">
-              Rooted in women empowerment, built for every small business
+              Digital power for every shop, workshop, startup &amp; woman-led enterprise
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              From women-led tiffin, tailoring, and beauty studios to first-time shopkeepers, self-employed artisans, and community Samuh groups—no formal accounting background is required.
+              From kirana shopkeepers, tiffin, tailoring, and beauty studios to growing startups, first-time founders, and community Samuh groups—no formal accounting background is required.
             </p>
             <button
               type="button"
@@ -398,7 +391,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
             <p className="font-bold text-slate-800 dark:text-slate-200">
-              HerRise AI 2.0 — Your AI-Powered Financial Intelligence &amp; Business Growth Partner
+              Vyapaar AI — हर व्यवसाय की डिजिटल शक्ति। • AI-Powered Business &amp; Financial Intelligence Platform.
             </p>
             <p className="mt-1">{t('disclaimers.general')}</p>
           </div>

@@ -315,7 +315,7 @@ export default function SettingsPage() {
                   Allow optional server-side external AI processing
                 </p>
                 <p className="mt-0.5 text-slate-500">
-                  When disabled, HerRise Guide runs 100% locally in Demo Guidance mode without sending business context externally.
+                  When disabled, AI Financial Assistant runs 100% locally in Demo Guidance mode without sending business context externally.
                 </p>
               </div>
             </label>

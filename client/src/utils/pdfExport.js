@@ -10,13 +10,13 @@ export function downloadFinancialPassportPDF(passport) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
 
   // Brand Header
-  doc.setFillColor(109, 40, 217);
+  doc.setFillColor(37, 99, 235);
   doc.rect(0, 0, 595, 86, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(20);
-  doc.text('HerRise AI — Self-Reported Financial Passport', 40, 40);
+  doc.text('Vyapaar AI — Self-Reported Financial Passport', 40, 40);
   doc.setFontSize(10);
-  doc.text('Empowering Women Through Financial Independence | User-Controlled Planning Summary', 40, 60);
+  doc.text('AI-Powered Business & Financial Intelligence Platform | User-Controlled Summary', 40, 60);
 
   // Prominent Disclaimer Box
   doc.setFillColor(255, 241, 242);
@@ -104,18 +104,18 @@ export function downloadFinancialPassportPDF(passport) {
   const splitSummary = doc.splitTextToSize(passport.plainLanguageSummary || '', 515);
   doc.text(splitSummary, 40, summaryY + 16);
 
-  doc.save(`HerRise-Financial-Passport-${new Date().toISOString().slice(0, 10)}.pdf`);
+  doc.save(`Vyapaar-AI-Financial-Passport-${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 
 export function downloadAmortizationPDF(simulation) {
   if (!simulation) return;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
 
-  doc.setFillColor(109, 40, 217);
+  doc.setFillColor(37, 99, 235);
   doc.rect(0, 0, 595, 76, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(18);
-  doc.text('HerRise AI — Illustrative Loan & EMI Schedule', 40, 38);
+  doc.text('Vyapaar AI — Illustrative Loan & EMI Schedule', 40, 38);
   doc.setFontSize(9.5);
   doc.text(simulation.interestModel || 'Fixed annual nominal rate with monthly reducing balance', 40, 56);
 
@@ -161,18 +161,18 @@ export function downloadAmortizationPDF(simulation) {
     ]),
   });
 
-  doc.save(`HerRise-EMI-Schedule-${new Date().toISOString().slice(0, 10)}.pdf`);
+  doc.save(`Vyapaar-AI-EMI-Schedule-${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 
 export function downloadLoanDecoderSummaryPDF({ analysis, confirmedInputs, emiComparison }) {
   if (!analysis) return;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
 
-  doc.setFillColor(109, 40, 217);
+  doc.setFillColor(37, 99, 235);
   doc.rect(0, 0, 595, 76, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(18);
-  doc.text('HerRise AI — Loan Document Decoder Summary', 40, 38);
+  doc.text('Vyapaar AI — Loan Document Decoder Summary', 40, 38);
   doc.setFontSize(9.5);
   doc.text(analysis.disclaimer || 'AI-generated educational explanation. Verify all details against the original lender document.', 40, 56);
 
@@ -232,5 +232,5 @@ export function downloadLoanDecoderSummaryPDF({ analysis, confirmedInputs, emiCo
     }
   }
 
-  doc.save(`HerRise-Loan-Document-Summary-${new Date().toISOString().slice(0, 10)}.pdf`);
+  doc.save(`Vyapaar-AI-Loan-Document-Summary-${new Date().toISOString().slice(0, 10)}.pdf`);
 }

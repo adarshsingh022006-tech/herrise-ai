@@ -10,6 +10,7 @@ import { useToast } from '../components/ToastProvider';
 import { getErrorMessage } from '../api/client';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { BrandLogo } from '../components/BrandLogo';
 import { SUPPORTED_LANGUAGES } from '../i18n';
 
 const LANG_CODES = ['en', 'hi', 'mr', 'ta', 'te', 'bn', 'gu', 'kn'];
@@ -86,11 +87,8 @@ export default function AuthPage({ mode = 'login' }) {
   return (
     <div className="min-h-screen bg-[#faf8f5] px-4 py-8 dark:bg-[#0f1018]">
       <div className="mx-auto flex max-w-5xl items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 text-sm font-extrabold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-emerald-500 text-xs font-extrabold text-white">
-            HR
-          </span>
-          {t('brand.name')}
+        <Link to="/" className="flex items-center">
+          <BrandLogo showTagline />
         </Link>
         <div className="flex items-center gap-2">
           <LanguageSwitcher compact />
@@ -101,12 +99,12 @@ export default function AuthPage({ mode = 'login' }) {
       <div className="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-12">
         <div className="card-surface p-6 sm:p-8 lg:col-span-7">
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            {isRegister ? 'Create Your HerRise AI Account' : 'Sign In to HerRise AI'}
+            {isRegister ? 'Create Your Vyapaar AI Account' : 'Sign In to Vyapaar AI'}
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {isRegister
-              ? 'Start tracking business cash flow and financial plans in minutes.'
-              : 'Access your business records, Financial Passport, and planning simulators.'}
+              ? 'Built for Indian MSMEs, shopkeepers, small business owners, women entrepreneurs, and startups.'
+              : 'Access your bookkeeping records, Financial Decision Twin, Loan Decoder, and Samuh ledger.'}
           </p>
 
           {storageMode === 'non-persistent-preview' && (
@@ -191,10 +189,10 @@ export default function AuthPage({ mode = 'login' }) {
           </form>
 
           <p className="mt-5 text-center text-xs text-slate-500">
-            {isRegister ? 'Already have an account?' : 'New to HerRise AI?'}{' '}
+            {isRegister ? 'Already have an account?' : 'New to Vyapaar AI?'}{' '}
             <Link
               to={isRegister ? '/login' : '/register'}
-              className="font-bold text-violet-600 hover:underline"
+              className="font-bold text-blue-600 hover:underline dark:text-blue-400"
             >
               {isRegister ? 'Sign in here' : 'Create a free account'}
             </Link>
@@ -204,12 +202,12 @@ export default function AuthPage({ mode = 'login' }) {
         {/* Demo Quick Access Panel */}
         <div className="space-y-4 lg:col-span-5">
           <div className="card-surface p-6">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-600">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
               <Sparkles className="h-4 w-4" />
               Instant Fictional Demo Access
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              Explore the complete platform immediately with pre-populated fictional accounts (no personal data needed).
+              Explore the complete Vyapaar AI platform immediately with pre-populated fictional accounts (no personal data needed).
             </p>
             <div className="mt-4 space-y-2.5">
               <button
@@ -218,7 +216,7 @@ export default function AuthPage({ mode = 'login' }) {
                 disabled={Boolean(demoLoadingRole)}
                 className="btn-primary w-full justify-between"
               >
-                <span>Entrepreneur: Asha Patil</span>
+                <span>Small Business: Asha Patil</span>
                 <span className="text-[11px] opacity-85">
                   {demoLoadingRole === 'entrepreneur' ? 'Loading...' : 'Demo →'}
                 </span>

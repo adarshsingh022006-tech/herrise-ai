@@ -78,17 +78,17 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] px-4 py-10 dark:bg-[#0f1018]">
+    <div className="min-h-screen bg-[#f8fafc] px-4 py-10 dark:bg-[#0b0f17]">
       <div className="mx-auto max-w-3xl">
         <div className="mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-violet-600">
-            Step 1 of Your Financial Workspace
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+            Vyapaar AI • Business Workspace Setup
           </span>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
-            Tell us about your small business
+            Tell us about your business
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Designed for women founders, micro-businesses, self-employed owners, and community enterprises. Only basic non-sensitive details are needed.
+            Built for Indian MSMEs, shopkeepers, small business owners, women entrepreneurs, and startups. Only basic non-sensitive details are needed.
           </p>
         </div>
 

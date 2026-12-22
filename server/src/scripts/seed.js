@@ -219,7 +219,7 @@ export async function runSeed() {
     status: 'new',
   });
 
-  console.log('[Seed] Successfully seeded HerRise AI fictional demo data.');
+  console.log('[Seed] Successfully seeded Vyapaar AI fictional demo data.');
   await mongoose.disconnect();
 }
 

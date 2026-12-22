@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { HelpCircle, LogOut, Menu } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 import { useToast } from './ToastProvider';
@@ -30,8 +31,8 @@ export function ResponsiveNavbar({ onOpenSidebar }) {
           <Menu className="h-5 w-5" />
         </button>
 
-        <Link to="/dashboard" className="text-sm font-extrabold text-slate-900 lg:hidden dark:text-white">
-          {t('brand.name')}
+        <Link to="/dashboard" className="lg:hidden">
+          <BrandLogo size="sm" />
         </Link>
 
         {storageMode === 'non-persistent-preview' && (

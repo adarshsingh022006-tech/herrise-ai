@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, X } from 'lucide-react';
 
 const TOUR_STEPS = [
   {
-    title: 'Welcome to HerRise AI!',
-    body: 'Think of HerRise AI as your digital business notebook and planning calculator. You do NOT need any bank login, Aadhaar, or PAN card to use it.',
+    title: 'Welcome to Vyapaar AI!',
+    body: 'Think of Vyapaar AI as your digital business notebook and financial intelligence partner. You do NOT need any bank login, Aadhaar, or PAN card to use it.',
     tip: 'Switch your preferred language anytime from the language dropdown in the top-right corner (8 Indian languages supported).',
     route: '/dashboard',
-    routeLabel: 'Stay on Dashboard',
+    routeLabel: 'Stay on Overview',
   },
   {
     title: 'Step 1: Write Daily Sales & Costs',
@@ -39,11 +39,11 @@ const TOUR_STEPS = [
     routeLabel: 'Try EMI Simulator',
   },
   {
-    title: 'Step 5: Ask HerRise Guide Anytime',
-    body: 'Confused about pricing, bookkeeping, or what to ask a lender? Open "HerRise Guide" and tap any suggested question chip.',
+    title: 'Step 5: Ask Vyapaar AI Assistant Anytime',
+    body: 'Confused about pricing, bookkeeping, or what to ask a lender? Open "AI Financial Assistant" and tap any suggested question chip.',
     tip: 'You can also read the full Step-by-Step Beginner Guide anytime from the "? Guide" button at the top.',
     route: '/coach',
-    routeLabel: 'Open HerRise Guide',
+    routeLabel: 'Open AI Financial Assistant',
   },
 ];
 

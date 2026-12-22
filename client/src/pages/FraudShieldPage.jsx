@@ -128,7 +128,7 @@ export default function FraudShieldPage() {
       <DisclaimerBanner
         variant="warning"
         className="mb-6"
-        message="Educational screening tool only — never guarantees safety or makes legal accusations against named organizations. HerRise AI never visits, clicks, or fetches pasted URLs, and does not save submitted messages unless you explicitly opt in."
+        message="Educational screening tool only — never guarantees safety or makes legal accusations against named organizations. Vyapaar AI never visits, clicks, or fetches pasted URLs, and does not save submitted messages unless you explicitly opt in."
       />
 
       <div className="grid gap-6 lg:grid-cols-12">

@@ -48,10 +48,10 @@ export default function PassportPage() {
 
   const handleShareSummary = async () => {
     if (!passport) return;
-    const text = `HerRise AI — Self-Reported Business Summary (${passport.businessSnapshot?.businessName})\nPeriod: ${passport.reportPeriodLabel}\nAvg Monthly Sales: ${formatINR(passport.metrics?.avgMonthlyIncome)}\nAvg Monthly Expenses: ${formatINR(passport.metrics?.avgMonthlyExpense)}\nAvg Monthly Surplus: ${formatINR(passport.metrics?.avgMonthlySurplus)}\nDisclaimer: ${passport.disclaimer}`;
+    const text = `Vyapaar AI — Self-Reported Business Summary (${passport.businessSnapshot?.businessName})\nPeriod: ${passport.reportPeriodLabel}\nAvg Monthly Sales: ${formatINR(passport.metrics?.avgMonthlyIncome)}\nAvg Monthly Expenses: ${formatINR(passport.metrics?.avgMonthlyExpense)}\nAvg Monthly Surplus: ${formatINR(passport.metrics?.avgMonthlySurplus)}\nDisclaimer: ${passport.disclaimer}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'HerRise AI Financial Passport', text });
+        await navigator.share({ title: 'Vyapaar AI Financial Passport', text });
       } else {
         await navigator.clipboard.writeText(text);
         showToast('Self-reported summary copied to clipboard for your own sharing.', 'info');

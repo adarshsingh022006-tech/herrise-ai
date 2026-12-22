@@ -772,7 +772,7 @@ export function calculateLoanDecisionTwin({
       `Reducing-balance EMI of ₹${estimatedEmi.toLocaleString('en-IN')}/month calculated on ₹${roundDisplay(P).toLocaleString('en-IN')} at ${round2(rate)}% p.a. over ${n} months.`,
       `Operating expenses (₹${roundDisplay(opEx).toLocaleString('en-IN')}) and existing commitments (₹${roundDisplay(existing).toLocaleString('en-IN')}) are held steady across scenarios.`,
       `Best-case assumes +${round2(baseImpact + bestDelta)}% income vs current; Normal assumes ${baseImpact >= 0 ? '+' : ''}${round2(baseImpact)}%; Worst assumes ${Math.max(-80, round2(baseImpact - worstDelta))}%.`,
-      'All outputs are estimates based strictly on your assumptions. HerRise AI does not guarantee business success, loan approval, or repayment capacity.',
+      'All outputs are estimates based strictly on your assumptions. Vyapaar AI does not guarantee business success, loan approval, or repayment capacity.',
     ],
   };
 }

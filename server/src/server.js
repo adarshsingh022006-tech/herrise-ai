@@ -11,7 +11,7 @@ async function start() {
 
   const app = createApp();
   app.listen(env.port, () => {
-    console.log(`[Server] HerRise AI API listening on http://localhost:${env.port}`);
+    console.log(`[Server] Vyapaar AI API listening on http://localhost:${env.port}`);
   });
 }
 

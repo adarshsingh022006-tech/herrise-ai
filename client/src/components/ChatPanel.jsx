@@ -58,7 +58,7 @@ export function ChatPanel({
               <Bot className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Ask HerRise Guide anything about business finances
+              Ask Vyapaar AI Assistant anything about business finances
             </h3>
             <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
               Explore budgeting, bookkeeping, pricing basics, EMI concepts, or questions to prepare for a mentor or lender.
@@ -152,7 +152,7 @@ export function ChatPanel({
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             placeholder="Ask about budgeting, pricing, EMI basics, or lender questions..."
-            aria-label="Ask HerRise Guide"
+            aria-label="Ask Vyapaar AI Financial Assistant"
             className="input-field flex-1"
           />
           <button

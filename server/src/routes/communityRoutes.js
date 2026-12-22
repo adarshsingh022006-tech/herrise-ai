@@ -99,7 +99,7 @@ router.get('/groups', requireAuth, async (req, res, next) => {
     return res.json({
       groups: groups.map(summarizeGroup),
       notice:
-        'Educational Samuh record-keeping prototype only. HerRise AI does not process real-money transfers or regulated lending.',
+        'Educational Samuh record-keeping prototype only. Vyapaar AI does not process real-money transfers or regulated lending.',
     });
   } catch (err) {
     return next(err);

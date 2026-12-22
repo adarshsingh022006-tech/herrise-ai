@@ -109,16 +109,16 @@ const GUIDE_STEPS = [
   {
     step: 'Step 7',
     icon: Bot,
-    title: 'Ask HerRise Guide, Explore Schemes & Book Demo Mentors',
+    title: 'Ask AI Financial Assistant, Explore Schemes & Book Demo Mentors',
     whatItDoes: 'Gives plain-language answers, shows how to verify official portals, and lets you practice mentor calls.',
     howToUse: [
-      'Open "HerRise Guide" and tap any suggested question chip (no typing needed to start!).',
+      'Open "AI Financial Assistant" and tap any suggested question chip (no typing needed to start!).',
       'Open "Scheme Navigator" to learn how to verify real schemes on official .gov.in websites.',
       'Open "Demo Mentors" to pick a fictional mentor slot and practice preparing questions.',
     ],
-    example: 'Suggested starter question: "How should I price my tiffin or tailoring orders?"',
+    example: 'Suggested starter question: "How would a ₹2,00,000 loan affect my cash flow?"',
     linkTo: '/coach',
-    linkLabel: 'Open HerRise Guide',
+    linkLabel: 'Open AI Financial Assistant',
   },
 ];
 
@@ -155,7 +155,7 @@ export default function UserGuidePage() {
 
   const guideContent = (
     <div className="space-y-8">
-      <DisclaimerBanner message="New here? You cannot break anything in HerRise AI! Every calculator is safe to experiment with, and your entries stay private to your account." />
+      <DisclaimerBanner message="New here? You cannot break anything in Vyapaar AI! Every calculator is safe to experiment with, and your entries stay private to your account." />
 
       {/* Quick Start Banner */}
       <div className="card-surface flex flex-col justify-between gap-4 bg-gradient-to-r from-violet-600/10 via-purple-600/5 to-emerald-500/10 p-6 sm:flex-row sm:items-center">
@@ -281,14 +281,14 @@ export default function UserGuidePage() {
         <div className="flex items-center gap-2">
           <Users className="h-5 w-5 text-emerald-600" />
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Who Are the 3 Roles in HerRise AI?
+            Who Are the 3 Roles in Vyapaar AI?
           </h2>
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-3 text-xs leading-relaxed">
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900/60">
-            <p className="font-bold text-slate-900 dark:text-white">1. Entrepreneur</p>
+            <p className="font-bold text-slate-900 dark:text-white">1. MSME / Business Owner</p>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
-              Records daily sales/expenses, exports Financial Passport PDF, runs EMI/Stress/Growth simulations, and chats with HerRise Guide.
+              Records daily sales/expenses, exports Financial Passport PDF, runs Financial Decision Twin &amp; growth simulations, and chats with AI Financial Assistant.
             </p>
           </div>
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900/60">
@@ -327,7 +327,7 @@ export default function UserGuidePage() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-extrabold sm:text-3xl">
-              HerRise AI — Beginner&apos;s Step-by-Step Guide
+              Vyapaar AI — Beginner&apos;s Step-by-Step Guide
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Simple instructions, real examples, and plain-language definitions for first-time users.

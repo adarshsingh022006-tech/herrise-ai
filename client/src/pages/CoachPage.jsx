@@ -88,7 +88,7 @@ export default function CoachPage() {
     >
       <DisclaimerBanner
         className="mb-4"
-        message="HerRise Guide provides educational explanations only—not regulated financial advice. Never type Aadhaar, PAN, bank account numbers, or passwords."
+        message="Vyapaar AI Financial Assistant provides educational explanations only—not regulated financial advice. Never type Aadhaar, PAN, bank account numbers, or passwords."
       />
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs dark:border-slate-800 dark:bg-[#171926]">

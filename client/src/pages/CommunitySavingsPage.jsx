@@ -298,7 +298,7 @@ export default function CommunitySavingsPage() {
         className="mb-6"
         message={
           notice ||
-          'Demonstration & bookkeeping record only: HerRise AI does not hold deposits, transfer real money, or facilitate regulated lending.'
+          'Demonstration & bookkeeping record only: Vyapaar AI does not hold deposits, transfer real money, or facilitate regulated lending.'
         }
       />
 
